@@ -163,12 +163,19 @@ module.exports = async function handler(req, res) {
             (x.status === 'Записан' || x.status === 'Приехал');
         })
         .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.id - b.id)
-        .map(x => ({ time: x.time, car: x.car || '', plate: x.plate || '', status: x.status }));
+        .map(x => ({ time: x.time, car: x.car || '', plate: x.plate || '', status: x.status, bay: x.bay || 0 }));
       return send(res, 200, { ok: true, role: role, data: { date, now, from, to, bookings, tvMessage: await tvMessage() } });
     }
 
     await ensureSeed();
 
+    if (b.action === 'booking-bay') {
+      if (role !== 'owner' && role !== 'master') return send(res, 403, { ok: false, error: 'forbidden' });
+      if (!Number.isSafeInteger(b.id) || b.id < 1 || ![-1, 1, 2, 3].includes(b.bay)) return send(res, 400, { ok: false, error: 'body' });
+      const doc = await store.changeBay(b.id, b.bay, today());
+      if (!doc) return send(res, 409, { ok: false, error: 'bay-changed' });
+      return send(res, 200, { ok: true, doc });
+    }
     if (b.action === 'tv-message') {
       if (role !== 'owner') return send(res, 403, { ok: false, error: 'forbidden' });
       if (typeof b.text !== 'string' || b.text.length > 120) return send(res, 400, { ok: false, error: 'body' });

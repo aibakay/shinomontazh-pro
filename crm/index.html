@@ -476,7 +476,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 .tv header h1{font-size:1.4em;color:inherit}
 #tvRows{min-height:0;overflow:auto;scrollbar-width:none}
 #tvRows::-webkit-scrollbar{display:none}
-.tv-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 5.2em;height:var(--tv-row-height);line-height:1.15;font-size:clamp(16px,calc(var(--tv-row-height) * .72),1em);border-bottom:1px solid #475561}
+.tv-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 8.2em;height:var(--tv-row-height);line-height:1.15;font-size:clamp(16px,calc(var(--tv-row-height) * .72),1em);border-bottom:1px solid #475561}
 .tv-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tv-row{border-left:.15em solid var(--tv-accent);padding-left:.45em}
 .tv-arrived{--tv-accent:#85ddb0;background:#172c24}
@@ -669,7 +669,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       var style = b.status === 'Приехал' ? 'tv-arrived' : 'tv-booked';
       if (next && b.status === 'Записан' && b.time === next.time) style += ' tv-next';
       return '<div class="tv-row ' + style + '"><strong>' + h(b.time) + '</strong><span>' + h(vehicle) +
-        '</span><span>' + h(b.status) + '</span></div>';
+        '</span><span>' + h(bayLabel(b)) + '</span></div>';
     }).join('') || '<p>В этом интервале записей нет</p>';
   }
 
@@ -982,7 +982,25 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       }).join('') + '</div></div>';
   }
   function phoneLink(p) { if (!p) return ''; var d = p.replace(/[^\d+]/g, ''); return '<a href="tel:' + h(d) + '" class="num">' + h(p) + '</a>'; }
+  function bayLabel(b) {
+    if (b.bay === -1) return 'Готово';
+    if (b.bay > 0) return 'На посту ' + b.bay;
+    return b.status === 'Приехал' ? 'Приехал · ждёт' : b.status;
+  }
+  function bayControls(b) {
+    if (booker()) return '';
+    if (b.bay > 0) return '<div class="tools"><b>' + h(bayLabel(b)) + '</b><button type="button" class="btn" data-bay="-1">Готово</button></div>';
+    if (b.bay === -1) return '<p class="hint">Готово</p>';
+    if (b.date !== today() || ['Записан','Приехал'].indexOf(b.status) < 0) return '';
+    var options = [1,2,3].map(function (n) {
+      var busy = S.D.bookings.some(function (x) { return x.bay === n; });
+      return '<option value="' + n + '"' + (busy ? ' disabled' : '') + '>Пост ' + n + (busy ? ' · занят' : '') + '</option>';
+    });
+    return '<div class="tools"><select class="in" id="bayChoice" aria-label="Рабочий пост"><option value="">Выберите пост</option>' +
+      options.join('') + '</select><button type="button" class="btn" data-bay="start">Взять в работу</button></div>';
+  }
   function statusSelect(b) {
+    if (b.bay) return h(bayLabel(b));
     return '<select class="in" data-status="' + b.id + '" aria-label="Статус">' + STATUS.map(function (s) { return '<option' + (s === b.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>';
   }
   function bookingTable(list, noDate) {
@@ -1025,7 +1043,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   };
   function bkCard(b) {
     return '<button type="button" class="bk' + (b.status === 'Отменён' ? ' cancel' : '') + '" data-edit="bookings" data-id="' + b.id + '">' +
-      (b.plate ? '<span class="plate">' + h(b.plate) + '</span>' : '') + '<b>' + h(who(b) || 'без имени') + '</b>' + (carOf(b) ? '<b>' + h(carOf(b).toUpperCase()) + '</b>' : '') + '<span>' + h(b.service) + '</span>' + tag(b.status) + (phoneOf(b) ? '<span class="muted num">' + h(phoneOf(b)) + '</span>' : '') + '</button>';
+      (b.plate ? '<span class="plate">' + h(b.plate) + '</span>' : '') + '<b>' + h(who(b) || 'без имени') + '</b>' + (carOf(b) ? '<b>' + h(carOf(b).toUpperCase()) + '</b>' : '') + '<span>' + h(b.service) + '</span>' + tag(bayLabel(b)) + (phoneOf(b) ? '<span class="muted num">' + h(phoneOf(b)) + '</span>' : '') + '</button>';
   }
 
   V.jobs = function () {
@@ -1799,6 +1817,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   function fieldHtml(coll, f, doc) {
     var k = f[0], label = f[1], type = f[2], v = doc[k], wide = f[3] === 'wide' || type === 'area' || type === 'sum' || (Array.isArray(type) && type.length > 3);
     var ctl;
+    if (coll === 'bookings' && k === 'status' && doc.bay) return '<input type="hidden" name="status" value="Приехал"><div class="f"><span>Статус</span><b>' + h(bayLabel(doc)) + '</b></div>';
     if (Array.isArray(type)) {
       // короткий выбор — крупными кнопками, а не выпадающим списком
       var on = type.indexOf(String(v)) >= 0 ? String(v) : type[0];
@@ -1953,6 +1972,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       if (notes.length) extra = '<p class="hint" style="margin:0 0 14px">' + notes.join('<br>') + '</p>';
     }
     if (coll === 'paint' && id) extra = '<p class="hint" style="margin:0 0 14px">' + [doc.by ? 'Принял: ' + h(doc.by) + (doc.created ? ', ' + stamp(doc.created) : '') : '', doc.readyOn ? 'готово ' + dmy(doc.readyOn) : '', doc.issued ? 'выдано ' + dmy(doc.issued) : ''].filter(Boolean).join('; ') + '</p>';
+    if (coll === 'bookings' && id) extra += bayControls(doc);
     if (coll === 'tires' && id && !owner()) extra = '<p class="hint" style="margin:0 0 14px">«Принято» и «Продано» меняет владелец. Шины продаются кнопкой «Продать».</p>';
     $('sheet').innerHTML = '<button type="button" class="x" data-close aria-label="Закрыть">×</button><h2 id="mTitle">' + h(title) + '</h2>' + extra +
       '<form id="docForm" novalidate><div class="fields">' + F.fields.map(function (f) { return fieldHtml(coll, f, doc); }).join('') + '</div>' +
@@ -2344,6 +2364,20 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button, tr.click, a, .pc'); if (!t) return;
     var d = t.dataset;
+    if (d.bay && M && M.coll === 'bookings') {
+      if (M.dirty) { toast('Сначала сохраните изменения записи'); return; }
+      var bay = d.bay === 'start' ? Number($('bayChoice').value) : -1;
+      if (!bay) { toast('Выберите свободный пост'); return; }
+      t.disabled = true;
+      api('booking-bay', { id: M.id, bay: bay }).then(function () {
+        closeModal(); return load(true);
+      }).catch(function (er) {
+        t.disabled = false;
+        if (er.code === 'bay-changed') { closeModal(); load(true); toast('Пост или запись уже изменились. Выберите снова.'); }
+        else toast(errText(er));
+      });
+      return;
+    }
     if (d.tvEdit != null && owner()) {
       M = { coll: 'tvMessage' };
       $('sheet').innerHTML = '<button type="button" class="x" data-close aria-label="Закрыть">×</button><h2 id="mTitle">Сообщение на ТВ</h2>' +
@@ -2508,7 +2542,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     }).catch(function (er) { toast(errText(er)); });
   });
   // касание мимо окна закрывает его, только если в форме ещё ничего не меняли — чтобы случайно не потерять введённое
-  $('modal').addEventListener('input', function () { if (M) M.dirty = true; });
+  $('modal').addEventListener('input', function (e) { if (M && e.target.id !== 'bayChoice') M.dirty = true; });
   $('modal').addEventListener('click', function (e) { if (e.target === $('modal') && !(M && M.dirty)) closeModal(); });
 
   // свежие данные (новые заявки с сайта) — раз в минуту и при возврате на вкладку

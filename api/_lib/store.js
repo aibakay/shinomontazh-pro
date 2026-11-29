@@ -28,6 +28,7 @@ function pgReady() {
   if (!ready) {
     ready = pg().query(
       'create table if not exists crm_docs (coll text not null, id bigint not null, data jsonb not null, updated_at timestamptz not null default now(), primary key (coll, id));' +
+      "create unique index if not exists crm_active_bay on crm_docs ((data->>'bay')) where coll='bookings' and (data->>'bay') in ('1','2','3');" +
       'create table if not exists crm_seq (coll text primary key, n bigint not null);'
     ).catch(function (e) { ready = null; throw e; });
   }
@@ -85,6 +86,23 @@ async function insert(coll, data) {
 
 // Полная замена данных записи. Возвращает null, если записи нет.
 async function update(coll, id, data) {
+  if (coll === 'bookings') {
+    const clean = strip(data);
+    delete clean.bay;
+    if (kind() === 'pg') {
+      await pgReady();
+      const r = await pg().query(`update crm_docs set data = $2::jsonb ||
+        case when data ? 'bay' then jsonb_build_object('bay', data->'bay', 'status', 'Приехал'::text) else '{}'::jsonb end,
+        updated_at = now() where coll = 'bookings' and id = $1 returning data`, [id, clean]);
+      return r.rowCount ? Object.assign({}, r.rows[0].data, { id }) : null;
+    }
+    return withDb(db => {
+      const old = (db.docs.bookings || {})[id];
+      if (!old) return null;
+      if (old.bay) Object.assign(clean, { bay: old.bay, status: 'Приехал' });
+      return db.docs.bookings[id] = Object.assign(clean, { id });
+    });
+  }
   if (kind() === 'pg') {
     await pgReady();
     const r = await pg().query('update crm_docs set data = $3, updated_at = now() where coll = $1 and id = $2', [coll, id, strip(data)]);
@@ -94,6 +112,35 @@ async function update(coll, id, data) {
     if (!db.docs[coll] || !db.docs[coll][id]) return null;
     db.docs[coll][id] = Object.assign(strip(data), { id: id });
     return db.docs[coll][id];
+  });
+}
+
+// Положительный bay занимает пост, -1 означает завершённую работу.
+async function changeBay(id, bay, date) {
+  if (kind() === 'pg') {
+    await pgReady();
+    const condition = bay === -1 ? "(data->>'bay') in ('1','2','3','-1')" :
+      "data->>'date' = $3 and data->>'status' in ('Приехал','Записан') and (not (data ? 'bay') or data->>'bay' = ($2::integer)::text)";
+    const args = bay === -1 ? [id, bay] : [id, bay, date];
+    try {
+      const r = await pg().query(`update crm_docs set data = data || jsonb_build_object('bay', $2::integer,
+        'status', 'Приехал'::text), updated_at = now() where coll = 'bookings' and id = $1 and (${condition}) returning data`, args);
+      return r.rowCount ? Object.assign({}, r.rows[0].data, { id }) : null;
+    } catch (e) {
+      if (e.code === '23505' && e.constraint === 'crm_active_bay') return null;
+      throw e;
+    }
+  }
+  return withDb(db => {
+    const all = db.docs.bookings || {}, b = all[id];
+    if (!b) return null;
+    if (bay === -1) {
+      if (!b.bay) return null;
+    } else {
+      if (b.date !== date || !['Приехал', 'Записан'].includes(b.status) || (b.bay && b.bay !== bay)) return null;
+      if (Object.values(all).some(x => x.id !== id && x.bay === bay)) return null;
+    }
+    return Object.assign(b, { status: 'Приехал', bay });
   });
 }
 
@@ -159,4 +206,4 @@ async function removeBelow(from, below) {
   });
 }
 
-module.exports = { listRange: listRange, removeBelow: removeBelow, kind: kind, available: available, list: list, insert: insert, update: update, remove: remove, replaceAll: replaceAll };
+module.exports = { changeBay, listRange: listRange, removeBelow: removeBelow, kind: kind, available: available, list: list, insert: insert, update: update, remove: remove, replaceAll: replaceAll };
