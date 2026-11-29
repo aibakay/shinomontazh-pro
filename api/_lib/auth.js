@@ -57,7 +57,7 @@ function sessionOf(req) {
   try {
     const o = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
     if (!o || o.e < Date.now() / 1000) return null;
-    if (o.r !== 'owner' && o.r !== 'master' && o.r !== 'booker') return null;
+    if (o.r !== 'owner' && o.r !== 'master' && o.r !== 'booker' && o.r !== 'tv') return null;
     return { role: o.r, sid: Number.isInteger(o.s) ? o.s : null, pv: typeof o.v === 'string' ? o.v : '' };
   } catch (e) { return null; }
 }

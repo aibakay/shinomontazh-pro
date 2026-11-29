@@ -21,6 +21,10 @@ const OWNER_ONLY = ['settings', 'staff', 'storage', 'tires', 'paint', 'shop', 'i
 const BOOKER_READ = ['bookings', 'clients', 'prices'];
 const BOOKER_WRITE = ['bookings', 'clients'];
 // цена «от» в прайсе: такую мастер может вписать сам (примечание вроде «цена «от»»)
+function staffRole(access) {
+  if (access === 'ТВ-табло') return 'tv';
+  return access === 'Только запись' ? 'booker' : 'master';
+}
 function priceFrom(p) { return /(^|[^а-яё])от([^а-яё]|$)/i.test(String(p.note || '')); }
 function today() { return new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); } // Крым, UTC+3
 
@@ -103,7 +107,7 @@ module.exports = async function handler(req, res) {
       else {
         const h = auth.pinHash(pw);
         const st = (await store.list('staff')).find(function (x) { return x.pinHash === h; });
-        if (st) { role = st.access === 'Только запись' ? 'booker' : 'master'; sid = st.id; pv = auth.pinMark(st.pinHash); logName = st.name; }
+        if (st) { role = staffRole(st.access); sid = st.id; pv = auth.pinMark(st.pinHash); logName = st.name; }
       }
     }
     if (!role) {
@@ -135,10 +139,20 @@ module.exports = async function handler(req, res) {
     let me = role === 'owner' ? 'Владелец' : 'Мастер';
     if (sess.sid) {
       const st = (await store.list('staff')).find(function (x) { return x.id === sess.sid; });
-      const want = st && st.access === 'Только запись' ? 'booker' : 'master';
+      const want = st && staffRole(st.access);
       if (!st || auth.pinMark(st.pinHash) !== sess.pv || want !== role) { res.setHeader('Set-Cookie', auth.cookie(req, '', 0)); return send(res, 401, { ok: false, error: 'login' }); }
       me = st.name;
-    } else if (role === 'booker') return send(res, 401, { ok: false, error: 'login' });
+    } else if (role === 'booker' || role === 'tv') return send(res, 401, { ok: false, error: 'login' });
+
+    if (role === 'tv') {
+      if (b.action !== 'load') return send(res, 403, { ok: false, error: 'forbidden' });
+      const date = today();
+      const bookings = (await store.list('bookings'))
+        .filter(x => x.date === date && (x.status === 'Записан' || x.status === 'Приехал'))
+        .sort((a, b) => (a.time || '99').localeCompare(b.time || '99') || a.id - b.id)
+        .map(x => ({ time: x.time || '', car: x.car || '', service: x.service || '', status: x.status }));
+      return send(res, 200, { ok: true, role: role, data: { date, bookings } });
+    }
 
     await ensureSeed();
 
