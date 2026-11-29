@@ -472,8 +472,9 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 .tv{min-height:100vh;background:#10161c;color:white;padding:3vh 4vw;font-size:clamp(18px,2.6vw,46px)}
 .tv header,.tv-row,.tv footer{display:flex;align-items:center;gap:2vw}
 .tv header,.tv footer{justify-content:space-between}
+.tv-clock{font-size:1.9em;font-weight:bold;font-variant-numeric:tabular-nums}.tv header small{display:block;color:#cfdae2;font-size:.8em}
 .tv header h1{font-size:1.4em;color:inherit}
-.tv-row{display:grid;grid-template-columns:3.5em 1fr 1.4fr 5.2em;padding:1.5vh 0;border-bottom:1px solid #475561;min-height:11vh}
+.tv-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 5.2em;padding:1.5vh 0;border-bottom:1px solid #475561;min-height:11vh}
 .tv-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tv-row strong{color:#a7e4ca}.tv footer{margin-top:2vh;font-size:.65em;color:#cfdae2}
 .tv button{color:inherit;background:transparent;border:1px solid #70808a;padding:.4em .8em}
@@ -503,7 +504,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 </div>
 
 <section id="tv" class="tv" hidden aria-label="ТВ-табло">
-  <header><h1>Запись на сегодня</h1><span id="tvDate"></span></header>
+  <header><div><h1>Расписание</h1><small id="tvWindow"></small></div><time class="tv-clock" id="tvClock" aria-label="Время в Симферополе"></time></header>
   <div id="tvRows"></div>
   <footer><span id="tvSync"></span><span id="tvPage"></span><button type="button" id="tvLogout">Выйти</button></footer>
 </section>
@@ -609,15 +610,21 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   function errText(e) { if (e.code === 'field') return 'Проверьте поле «' + (FIELD[e.field] || e.field) + '».'; return ERR[e.code] || 'Не получилось: нет связи с сервером.'; }
 
   var tvPage = 0;
+  var tvClockOffset = 0;
+  function tickTvClock() {
+    if (!$('tv').hidden) $('tvClock').textContent = new Date(Date.now() + tvClockOffset + 10800000).toISOString().slice(11, 19);
+  }
+  setInterval(tickTvClock, 1000);
   function renderTv() {
     var rows = S.D.bookings, pages = Math.max(1, Math.ceil(rows.length / 5));
     tvPage %= pages;
-    $('tvDate').textContent = dmy(S.D.date);
+    $('tvWindow').textContent = S.D.from && S.D.to ? S.D.from.slice(11) + ' – ' + S.D.to.slice(11) : '';
     $('tvPage').textContent = pages > 1 ? (tvPage + 1) + ' / ' + pages : '';
     $('tvRows').innerHTML = rows.slice(tvPage * 5, tvPage * 5 + 5).map(function (b) {
-      return '<div class="tv-row"><strong>' + h(b.time || '—') + '</strong><span>' + h(b.car || '—') +
-        '</span><span>' + h(b.service || '—') + '</span><span>' + h(b.status) + '</span></div>';
-    }).join('') || '<p>На сегодня записей нет</p>';
+      var vehicle = [b.car, b.plate].filter(Boolean).join(' ');
+      return '<div class="tv-row"><strong>' + h(b.time) + '</strong><span>' + h(vehicle) +
+        '</span><span>' + h(b.status) + '</span></div>';
+    }).join('') || '<p>В этом интервале записей нет</p>';
   }
   setInterval(function () {
     if (!$('tv').hidden && S.D) { tvPage++; renderTv(); }
@@ -630,8 +637,10 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       $('tv').hidden = j.role !== 'tv';
       $('app').hidden = j.role === 'tv';
       if (j.role === 'tv') {
+        tvClockOffset = j.data.now ? j.data.now - Date.now() : 0;
+        tickTvClock();
         document.title = 'Расписание — Шиномонтаж PRO';
-        $('tvSync').textContent = 'Обновлено ' + new Date().toLocaleTimeString('ru-RU');
+        $('tvSync').textContent = 'Обновлено ' + $('tvClock').textContent;
         renderTv();
         return;
       }
@@ -1520,7 +1529,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     var cols = [{ t: 'Имя' }, { t: 'Что видит' }, { t: 'Работ за месяц', r: 1 }, { t: 'Код' }, { t: '' }];
     var m = today().slice(0, 7);
     return top('Сотрудники', '<button class="btn" type="button" data-new="staff">+ Создать сотрудника</button>') +
-      '<p class="muted" style="margin:-8px 0 14px">Сотрудник входит в CRM своим кодом из 4 цифр. «Мастер» видит запись, расписание, работы и прайс. «Только запись» видит только запись и расписание и может записывать машины, работ и денег не видит. Кассу, отчёт, клиентов, хранение, б/у шины и сотрудников видит только владелец. Для телевизора выберите «ТВ-табло»: на экране будут сегодняшние записи. Код хранится зашифрованным, посмотреть его нельзя, можно только задать новый.</p>' +
+      '<p class="muted" style="margin:-8px 0 14px">Сотрудник входит в CRM своим кодом из 4 цифр. «Мастер» видит запись, расписание, работы и прайс. «Только запись» видит только запись и расписание и может записывать машины, работ и денег не видит. Кассу, отчёт, клиентов, хранение, б/у шины и сотрудников видит только владелец. Для телевизора выберите «ТВ-табло»: на экране будут записи за час до и после текущего времени. Код хранится зашифрованным, посмотреть его нельзя, можно только задать новый.</p>' +
       table(cols, list.map(function (s) {
         var n = jobsIn(m).filter(function (j) { return j.master === s.name; }).length;
         var r = ['<b>' + h(s.name) + '</b>', h(s.access || 'Мастер'), n || '', '<span class="muted">••••</span>', '<button class="btn sec small" type="button" data-edit="staff" data-id="' + s.id + '">Изменить</button>'];

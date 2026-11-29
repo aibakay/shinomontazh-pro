@@ -146,12 +146,21 @@ module.exports = async function handler(req, res) {
 
     if (role === 'tv') {
       if (b.action !== 'load') return send(res, 403, { ok: false, error: 'forbidden' });
-      const date = today();
+      const now = Date.now();
+      const minute = Math.floor(now / 60000) * 60000;
+      // В базе дата и время местные (UTC+3), с точностью до минуты.
+      const localStamp = ms => new Date(ms + 3 * 3600000).toISOString().slice(0, 16);
+      const from = localStamp(minute - 3600000), to = localStamp(minute + 3600000);
+      const date = localStamp(minute).slice(0, 10);
       const bookings = (await store.list('bookings'))
-        .filter(x => x.date === date && (x.status === 'Записан' || x.status === 'Приехал'))
-        .sort((a, b) => (a.time || '99').localeCompare(b.time || '99') || a.id - b.id)
-        .map(x => ({ time: x.time || '', car: x.car || '', service: x.service || '', status: x.status }));
-      return send(res, 200, { ok: true, role: role, data: { date, bookings } });
+        .filter(x => {
+          const stamp = x.date + 'T' + x.time;
+          return /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time) && stamp >= from && stamp <= to &&
+            (x.status === 'Записан' || x.status === 'Приехал');
+        })
+        .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.id - b.id)
+        .map(x => ({ time: x.time, car: x.car || '', plate: x.plate || '', status: x.status }));
+      return send(res, 200, { ok: true, role: role, data: { date, now, from, to, bookings } });
     }
 
     await ensureSeed();
