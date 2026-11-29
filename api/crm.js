@@ -21,6 +21,10 @@ const OWNER_ONLY = ['settings', 'staff', 'storage', 'tires', 'paint', 'shop', 'i
 const BOOKER_READ = ['bookings', 'clients', 'prices'];
 const BOOKER_WRITE = ['bookings', 'clients'];
 // цена «от» в прайсе: такую мастер может вписать сам (примечание вроде «цена «от»»)
+async function tvMessage() {
+  const doc = (await store.list('_tvMessage'))[0];
+  return doc ? doc.text : '';
+}
 function staffRole(access) {
   if (access === 'ТВ-табло') return 'tv';
   return access === 'Только запись' ? 'booker' : 'master';
@@ -160,11 +164,18 @@ module.exports = async function handler(req, res) {
         })
         .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.id - b.id)
         .map(x => ({ time: x.time, car: x.car || '', plate: x.plate || '', status: x.status }));
-      return send(res, 200, { ok: true, role: role, data: { date, now, from, to, bookings } });
+      return send(res, 200, { ok: true, role: role, data: { date, now, from, to, bookings, tvMessage: await tvMessage() } });
     }
 
     await ensureSeed();
 
+    if (b.action === 'tv-message') {
+      if (role !== 'owner') return send(res, 403, { ok: false, error: 'forbidden' });
+      if (typeof b.text !== 'string' || b.text.length > 120) return send(res, 400, { ok: false, error: 'body' });
+      const text = b.text.replace(/\s+/g, ' ').trim();
+      await store.replaceAll('_tvMessage', [{ id: 1, text }], 1);
+      return send(res, 200, { ok: true, text });
+    }
     if (b.action === 'load') {
       const data = {};
       for (const c of COLLS) {
@@ -172,6 +183,7 @@ module.exports = async function handler(req, res) {
         if (role !== 'owner' && OWNER_ONLY.indexOf(c) >= 0) { if (c === 'storage' || c === 'tires' || c === 'paint' || c === 'invoices') data[c] = []; continue; }
         data[c] = await store.list(c);
       }
+      if (role === 'owner') data.tvMessage = await tvMessage();
       if (role !== 'owner' && data.companies) data.companies = data.companies.map(function (x) { return { id: x.id, name: x.name }; });
       // неразобранные заявки с сайта видит только владелец; мастер видит их, когда владелец поставит «Записан»
       if (role !== 'owner' && data.bookings) data.bookings = data.bookings.filter(function (x) { return !(x.source === 'site' && x.status === 'Новая'); });
