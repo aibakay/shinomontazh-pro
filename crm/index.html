@@ -479,7 +479,8 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 .tv-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 8.2em;height:var(--tv-row-height);line-height:1.15;font-size:clamp(16px,calc(var(--tv-row-height) * .72),1em);border-bottom:1px solid #475561}
 .tv-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tv-row{border-left:.15em solid var(--tv-accent);padding-left:.45em}
-.tv-arrived{--tv-accent:#85ddb0;background:#172c24}
+.tv-waiting{--tv-accent:#dfb8ff;background:#30213e}
+.tv-ready{--tv-accent:#85ddb0;background:#172c24}
 .tv-on-bay{--tv-accent:#ffd080;background:#3b2b17}
 .tv-booked{--tv-accent:#8fd2ff;background:#152838}
 .tv-next{background:#204664;border-left-width:.32em}
@@ -667,8 +668,9 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     $('tvWindow').textContent = S.D.from && S.D.to ? S.D.from.slice(11) + ' – ' + S.D.to.slice(11) : '';
     $('tvRows').innerHTML = rows.map(function (b) {
       var vehicle = [b.car, b.plate].filter(Boolean).join(' ');
-      var style = b.status === 'Приехал' ? 'tv-arrived' : 'tv-booked';
-      if (b.bay > 0) style = 'tv-on-bay';
+      var style = b.status === 'Приехал' ? 'tv-waiting' : 'tv-booked';
+      if (b.bay === -1) style = 'tv-ready';
+      else if (b.bay > 0) style = 'tv-on-bay';
       else if (next && b.status === 'Записан' && b.time === next.time) style += ' tv-next';
       return '<div class="tv-row ' + style + '"><strong>' + h(b.time) + '</strong><span>' + h(vehicle) +
         '</span><span>' + h(bayLabel(b)) + '</span></div>';
