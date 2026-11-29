@@ -469,6 +469,14 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   .tbl.lgt .lg-t{display:block;font-size:15px;line-height:1.35}
   .tbl.lgt .lg-ch{margin-top:6px;padding:8px 10px;background:var(--soft);border-radius:10px;font-size:14px;line-height:1.4}
 }
+.tv{min-height:100vh;background:#10161c;color:white;padding:3vh 4vw;font-size:clamp(18px,2.6vw,46px)}
+.tv header,.tv-row,.tv footer{display:flex;align-items:center;gap:2vw}
+.tv header,.tv footer{justify-content:space-between}
+.tv header h1{font-size:1.4em;color:inherit}
+.tv-row{display:grid;grid-template-columns:3.5em 1fr 1.4fr 5.2em;padding:1.5vh 0;border-bottom:1px solid #475561;min-height:11vh}
+.tv-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tv-row strong{color:#a7e4ca}.tv footer{margin-top:2vh;font-size:.65em;color:#cfdae2}
+.tv button{color:inherit;background:transparent;border:1px solid #70808a;padding:.4em .8em}
 </style>
 </head>
 <body>
@@ -494,6 +502,11 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   </form>
 </div>
 
+<section id="tv" class="tv" hidden aria-label="ТВ-табло">
+  <header><h1>Запись на сегодня</h1><span id="tvDate"></span></header>
+  <div id="tvRows"></div>
+  <footer><span id="tvSync"></span><span id="tvPage"></span><button type="button" id="tvLogout">Выйти</button></footer>
+</section>
 <div class="app" id="app" hidden>
   <header class="mbar">
     <button type="button" class="burger" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="side"><i></i><i></i><i></i></button>
@@ -595,15 +608,39 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   var FIELD = { plate: 'госномер', date: 'дата', time: 'время', service: 'услуга', name: 'название', received: 'дата приёма', qty: 'количество', price: 'цена', adjust: 'скидка / доплата (сумма работы не может быть меньше нуля)', cost: 'стоимость', until: 'хранить до', issued: 'дата выдачи', masterPct: 'процент мастера', pin: 'код (ровно 4 цифры)', items: 'услуги', master: 'мастер', size: 'размер', sold: 'продано (не больше принятого)', sellQty: 'сколько шин (не больше остатка)', phone: 'телефон', color: 'цвет', prepaid: 'аванс (не больше цены)', what: 'на что потратили', sum: 'сумма', img: 'фото (не больше 12 на заказ)', company: 'компания (для безнала её нужно выбрать)', jobs: 'работы в счёте' };
   function errText(e) { if (e.code === 'field') return 'Проверьте поле «' + (FIELD[e.field] || e.field) + '».'; return ERR[e.code] || 'Не получилось: нет связи с сервером.'; }
 
+  var tvPage = 0;
+  function renderTv() {
+    var rows = S.D.bookings, pages = Math.max(1, Math.ceil(rows.length / 5));
+    tvPage %= pages;
+    $('tvDate').textContent = dmy(S.D.date);
+    $('tvPage').textContent = pages > 1 ? (tvPage + 1) + ' / ' + pages : '';
+    $('tvRows').innerHTML = rows.slice(tvPage * 5, tvPage * 5 + 5).map(function (b) {
+      return '<div class="tv-row"><strong>' + h(b.time || '—') + '</strong><span>' + h(b.car || '—') +
+        '</span><span>' + h(b.service || '—') + '</span><span>' + h(b.status) + '</span></div>';
+    }).join('') || '<p>На сегодня записей нет</p>';
+  }
+  setInterval(function () {
+    if (!$('tv').hidden && S.D) { tvPage++; renderTv(); }
+  }, 10000);
+
   function load(quiet) {
     return api('load').then(function (j) {
       S.role = j.role; S.D = j.data; S.me = j.me || ''; S.staffMe = j.staff ? j.me : '';
-      $('login').hidden = true; $('app').hidden = false;
+      $('login').hidden = true;
+      $('tv').hidden = j.role !== 'tv';
+      $('app').hidden = j.role === 'tv';
+      if (j.role === 'tv') {
+        document.title = 'Расписание — Шиномонтаж PRO';
+        $('tvSync').textContent = 'Обновлено ' + new Date().toLocaleTimeString('ru-RU');
+        renderTv();
+        return;
+      }
       $('whoami').textContent = 'Вход: ' + (S.staffMe ? S.staffMe + (booker() ? ' (запись)' : ' (мастер)') : owner() ? 'владелец' : 'мастер');
       render();
-    }).catch(function (e) { if (!e.status) console.error('CRM:', e); if (e.status !== 401 && !quiet) { showLogin(); $('loginErr').textContent = errText(e); $('loginErr').hidden = false; } });
+    }).catch(function (e) { if (!$('tv').hidden) $('tvSync').textContent = 'Нет связи · показаны последние данные';
+      if (!e.status) console.error('CRM:', e); if (e.status !== 401 && !quiet) { showLogin(); $('loginErr').textContent = errText(e); $('loginErr').hidden = false; } });
   }
-  function showLogin() { $('app').hidden = true; $('login').hidden = false; closeModal(); pinReset(); }
+  function showLogin() { S.D = null; tvPage = 0; $('tv').hidden = true; $('tvRows').textContent = ''; $('app').hidden = true; $('login').hidden = false; closeModal(); pinReset(); }
 
   // вход: экранная клавиатура, после 4-й цифры код уходит сам; длинный пароль — по ссылке «Войти по паролю»
   var pin = '', pinBusy = false;
@@ -654,7 +691,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       .catch(function (er) { $('loginErr').textContent = errText(er); $('loginErr').hidden = false; })
       .then(function () { btn.disabled = false; });
   });
-  $('logout').onclick = function () { api('logout').then(function () { S.D = null; showLogin(); }); };
+  $('tvLogout').onclick = $('logout').onclick = function () { api('logout').then(function () { S.D = null; showLogin(); }); };
 
   function save(coll, id, data) {
     return api('save', { coll: coll, id: id || null, data: data }).then(function (j) {
@@ -1483,7 +1520,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     var cols = [{ t: 'Имя' }, { t: 'Что видит' }, { t: 'Работ за месяц', r: 1 }, { t: 'Код' }, { t: '' }];
     var m = today().slice(0, 7);
     return top('Сотрудники', '<button class="btn" type="button" data-new="staff">+ Создать сотрудника</button>') +
-      '<p class="muted" style="margin:-8px 0 14px">Сотрудник входит в CRM своим кодом из 4 цифр. «Мастер» видит запись, расписание, работы и прайс. «Только запись» видит только запись и расписание и может записывать машины, работ и денег не видит. Кассу, отчёт, клиентов, хранение, б/у шины и сотрудников видит только владелец. Код хранится зашифрованным, посмотреть его нельзя, можно только задать новый.</p>' +
+      '<p class="muted" style="margin:-8px 0 14px">Сотрудник входит в CRM своим кодом из 4 цифр. «Мастер» видит запись, расписание, работы и прайс. «Только запись» видит только запись и расписание и может записывать машины, работ и денег не видит. Кассу, отчёт, клиентов, хранение, б/у шины и сотрудников видит только владелец. Для телевизора выберите «ТВ-табло»: на экране будут сегодняшние записи. Код хранится зашифрованным, посмотреть его нельзя, можно только задать новый.</p>' +
       table(cols, list.map(function (s) {
         var n = jobsIn(m).filter(function (j) { return j.master === s.name; }).length;
         var r = ['<b>' + h(s.name) + '</b>', h(s.access || 'Мастер'), n || '', '<span class="muted">••••</span>', '<button class="btn sec small" type="button" data-edit="staff" data-id="' + s.id + '">Изменить</button>'];
@@ -1670,7 +1707,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   // ---------- формы
   var FORMS = {
     tires: { title: ['Приёмка б/у шин', 'Б/у шины'], fields: [['received', 'Дата приёмки', 'date'], ['size', 'Размер', 'tsize'], ['brand', 'Бренд / модель', 'text', 'wide'], ['season', 'Сезон', ['Зима', 'Лето', 'Всесезон']], ['price', 'Цена продажи за 1 шину, ₽', 'int'], ['qty', 'Принято, шт', 'qty'], ['sold', 'Продано / выдано, шт', 'qty'], ['note', 'Примечание', 'text', 'wide']] },
-    staff: { title: ['Новый сотрудник', 'Сотрудник'], fields: [['name', 'Имя', 'text', 'wide'], ['access', 'Что видит', ['Мастер', 'Только запись'], 'wide'], ['pin', 'Код для входа, 4 цифры', 'pin']] },
+    staff: { title: ['Новый сотрудник', 'Сотрудник'], fields: [['name', 'Имя', 'text', 'wide'], ['access', 'Что видит', ['Мастер', 'Только запись', 'ТВ-табло'], 'wide'], ['pin', 'Код для входа, 4 цифры', 'pin']] },
     bookings: { title: ['Новая запись', 'Запись'], fields: [['date', 'Дата', 'date'], ['time', 'Время', 'slot'], ['car', 'Марка авто', 'car'], ['plate', 'Госномер (можно пусто)', 'plate'], ['name', 'Имя', 'text'], ['phone', 'Телефон', 'tel'], ['service', 'Услуга', 'service'], ['status', 'Статус', STATUS], ['comment', 'Комментарий', 'area']] },
     jobs: { title: ['Новая работа', 'Работа'], fields: [['date', 'Дата', 'date'], ['car', 'Марка машины', 'car'], ['items', 'Услуги', 'items'], ['pay', 'Оплата', JPAY, 'wide'], ['company', 'Компания (безнал)', 'company'], ['adjust', '', 'adjust'], ['master', 'Мастер', 'master'], ['comment', 'Комментарий', 'text'], ['_sum', '', 'sum']] },
     clients: { title: ['Новый клиент', 'Клиент'], fields: [['plate', 'Госномер', 'plate'], ['name', 'Имя', 'text'], ['phone', 'Телефон', 'tel'], ['make', 'Марка', 'text'], ['model', 'Модель', 'text'], ['size', 'Размер шин', 'text'], ['note', 'Примечание', 'area']] },
