@@ -478,8 +478,13 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 #tvRows::-webkit-scrollbar{display:none}
 .tv-row{display:grid;grid-template-columns:3.5em minmax(0,1fr) 5.2em;height:var(--tv-row-height);line-height:1.15;font-size:clamp(16px,calc(var(--tv-row-height) * .72),1em);border-bottom:1px solid #475561}
 .tv-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tv-row strong{color:#a7e4ca}.tv footer{margin-top:2vh;font-size:.65em;color:#cfdae2}
+.tv-row{border-left:.15em solid var(--tv-accent);padding-left:.45em}
+.tv-arrived{--tv-accent:#85ddb0;background:#172c24}
+.tv-booked{--tv-accent:#8fd2ff;background:#152838}
+.tv-next{background:#204664;border-left-width:.32em}
+.tv-row strong,.tv-row span:last-child{color:var(--tv-accent)}.tv footer{margin-top:2vh;font-size:.65em;color:#cfdae2}
 #tvMessage{flex:1;min-width:0;overflow-wrap:anywhere;text-align:center;color:#a7e4ca;font-weight:600;opacity:0;transition:opacity .5s}
+#tvMessage.motivation{font-size:1.15em}
 #tvMessage.visible{opacity:1}
 .tv button{color:inherit;background:transparent;border:1px solid #70808a;padding:.4em .8em}
 </style>
@@ -622,7 +627,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     list.style.setProperty('--tv-row-height', Math.max(23, Math.min(height, window.innerHeight * .11)) + 'px');
   }
   window.addEventListener('resize', fitTvRows);
-  var tvClockOffset = 0;
+  var tvClockOffset = 0, tvRenderedMinute = -1;
   function tickTvClock() {
     if ($('tv').hidden) return;
     var elapsed = Math.floor((Date.now() - tvStarted) / 1000);
@@ -633,6 +638,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       message.textContent = phrase;
       fitTvRows();
     }
+    message.classList.toggle('motivation', !custom);
     message.classList.toggle('visible', !!custom || elapsed % 45 < 9);
     var list = $('tvRows');
     var overflow = list.scrollHeight - list.clientHeight;
@@ -640,16 +646,29 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       var cycle = Math.ceil(overflow / 12) + 8;
       list.scrollTop = Math.max(0, Math.min(overflow, (elapsed % cycle - 4) * 12));
     }
-    $('tvClock').textContent = new Date(Date.now() + tvClockOffset + 10800000).toISOString().slice(11, 19);
+    var now = Date.now() + tvClockOffset;
+    if (Math.floor(now / 60000) !== tvRenderedMinute) renderTv();
+    $('tvClock').textContent = new Date(now + 10800000).toISOString().slice(11, 19);
   }
   setInterval(tickTvClock, 1000);
   function renderTv() {
     var rows = S.D.bookings;
+    tvRenderedMinute = Math.floor((Date.now() + tvClockOffset) / 60000);
+    // Все записи укладываются в двухчасовое окно, в том числе при переходе через полночь.
+    var windowStart = Date.parse(S.D.from + ':00+03:00');
+    var next = rows.find(function (b) {
+      if (b.status !== 'Записан') return false;
+      var stamp = Date.parse(S.D.from.slice(0, 10) + 'T' + b.time + ':00+03:00');
+      if (stamp < windowStart) stamp += 86400000;
+      return stamp >= tvRenderedMinute * 60000;
+    });
     fitTvRows();
     $('tvWindow').textContent = S.D.from && S.D.to ? S.D.from.slice(11) + ' – ' + S.D.to.slice(11) : '';
     $('tvRows').innerHTML = rows.map(function (b) {
       var vehicle = [b.car, b.plate].filter(Boolean).join(' ');
-      return '<div class="tv-row"><strong>' + h(b.time) + '</strong><span>' + h(vehicle) +
+      var style = b.status === 'Приехал' ? 'tv-arrived' : 'tv-booked';
+      if (next && b.status === 'Записан' && b.time === next.time) style += ' tv-next';
+      return '<div class="tv-row ' + style + '"><strong>' + h(b.time) + '</strong><span>' + h(vehicle) +
         '</span><span>' + h(b.status) + '</span></div>';
     }).join('') || '<p>В этом интервале записей нет</p>';
   }
