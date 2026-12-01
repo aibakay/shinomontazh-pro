@@ -89,16 +89,18 @@ async function update(coll, id, data) {
   if (coll === 'bookings') {
     const clean = strip(data);
     delete clean.bay;
+    delete clean.bayUntil;
     if (kind() === 'pg') {
       await pgReady();
       const r = await pg().query(`update crm_docs set data = $2::jsonb ||
-        case when data ? 'bay' then jsonb_build_object('bay', data->'bay', 'status', 'Приехал'::text) else '{}'::jsonb end,
+        case when data ? 'bay' then jsonb_strip_nulls(jsonb_build_object('bay', data->'bay', 'bayUntil', data->'bayUntil', 'status', 'Приехал'::text)) else '{}'::jsonb end,
         updated_at = now() where coll = 'bookings' and id = $1 returning data`, [id, clean]);
       return r.rowCount ? Object.assign({}, r.rows[0].data, { id }) : null;
     }
     return withDb(db => {
       const old = (db.docs.bookings || {})[id];
       if (!old) return null;
+      if (old.bayUntil) clean.bayUntil = old.bayUntil;
       if (old.bay) Object.assign(clean, { bay: old.bay, status: 'Приехал' });
       return db.docs.bookings[id] = Object.assign(clean, { id });
     });
@@ -115,15 +117,58 @@ async function update(coll, id, data) {
   });
 }
 
+// 23:00 в Симферополе — 20:00 UTC, независимо от часового пояса сервера.
+function nextBayReset(now = Date.now()) {
+  const day = 86400000, todayAt20 = Math.floor(now / day) * day + 20 * 3600000;
+  return now < todayAt20 ? todayAt20 : todayAt20 + day;
+}
+
+async function clearBay(id, bay, until) {
+  if (kind() === 'pg') {
+    await pgReady();
+    const r = await pg().query(`update crm_docs set data = data - 'bay' - 'bayUntil', updated_at = now()
+      where coll = 'bookings' and id = $1 and data->>'bay' = $2 and coalesce(data->>'bayUntil','') = $3`, [id, String(bay), until]);
+    return !!r.rowCount;
+  }
+  return withDb(db => {
+    const b = (db.docs.bookings || {})[id];
+    if (!b || b.bay !== bay || (b.bayUntil || '') !== until) return false;
+    delete b.bay;
+    delete b.bayUntil;
+    return true;
+  });
+}
+
+async function clearExpiredBays(now = Date.now()) {
+  const iso = new Date(now).toISOString();
+  const lastResetDay = new Date(nextBayReset(now) - 86400000).toISOString().slice(0, 10);
+  if (kind() === 'pg') {
+    await pgReady();
+    await pg().query(`update crm_docs set data = data - 'bay' - 'bayUntil', updated_at = now()
+      where coll = 'bookings' and data->>'bay' in ('1','2','3') and
+      (case when data ? 'bayUntil' then data->>'bayUntil' <= $1 else coalesce(data->>'date','') <= $2 end)`, [iso, lastResetDay]);
+    return;
+  }
+  await withDb(db => {
+    for (const b of Object.values(db.docs.bookings || {})) {
+      if (b.bay > 0 && (b.bayUntil ? b.bayUntil <= iso : (b.date || '') <= lastResetDay)) {
+        delete b.bay;
+        delete b.bayUntil;
+      }
+    }
+  });
+}
+
 // Положительный bay занимает пост, -1 означает завершённую работу.
 async function changeBay(id, bay, date) {
   if (kind() === 'pg') {
     await pgReady();
     const condition = bay === -1 ? "(data->>'bay') in ('1','2','3','-1')" :
       "data->>'date' = $3 and data->>'status' in ('Приехал','Записан') and (not (data ? 'bay') or data->>'bay' = ($2::integer)::text)";
-    const args = bay === -1 ? [id, bay] : [id, bay, date];
+    const until = bay === -1 ? "'{}'::jsonb" : "jsonb_build_object('bayUntil', coalesce(data->>'bayUntil', $4::text))";
+    const args = bay === -1 ? [id, bay] : [id, bay, date, new Date(nextBayReset()).toISOString()];
     try {
-      const r = await pg().query(`update crm_docs set data = data || jsonb_build_object('bay', $2::integer,
+      const r = await pg().query(`update crm_docs set data = (data - 'bayUntil') || ${until} || jsonb_build_object('bay', $2::integer,
         'status', 'Приехал'::text), updated_at = now() where coll = 'bookings' and id = $1 and (${condition}) returning data`, args);
       return r.rowCount ? Object.assign({}, r.rows[0].data, { id }) : null;
     } catch (e) {
@@ -140,6 +185,8 @@ async function changeBay(id, bay, date) {
       if (b.date !== date || !['Приехал', 'Записан'].includes(b.status) || (b.bay && b.bay !== bay)) return null;
       if (Object.values(all).some(x => x.id !== id && x.bay === bay)) return null;
     }
+    if (bay === -1) delete b.bayUntil;
+    else if (!b.bayUntil) b.bayUntil = new Date(nextBayReset()).toISOString();
     return Object.assign(b, { status: 'Приехал', bay });
   });
 }
@@ -206,4 +253,4 @@ async function removeBelow(from, below) {
   });
 }
 
-module.exports = { changeBay, listRange: listRange, removeBelow: removeBelow, kind: kind, available: available, list: list, insert: insert, update: update, remove: remove, replaceAll: replaceAll };
+module.exports = { clearBay, clearExpiredBays, nextBayReset, changeBay, listRange: listRange, removeBelow: removeBelow, kind: kind, available: available, list: list, insert: insert, update: update, remove: remove, replaceAll: replaceAll };

@@ -64,6 +64,17 @@ const server = http.createServer(function (req, res) {
   });
 });
 
+const store = require('./api/_lib/store');
+async function scheduleBayReset() {
+  const next = store.nextBayReset();
+  let retry = false;
+  try { await store.clearExpiredBays(); }
+  catch (e) { console.error('Очистка постов:', e.message); retry = true; }
+  const delay = Math.max(0, next - Date.now());
+  setTimeout(scheduleBayReset, retry ? Math.min(delay, 60000) : delay).unref();
+}
+scheduleBayReset();
+
 const port = Number(process.env.PORT) || 3000;
 // Слушаем все сети компьютера: CRM открывается и с планшета в той же Wi-Fi
 // HOST=127.0.0.1 на сервере за nginx: снаружи порт 3000 не виден

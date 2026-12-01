@@ -898,6 +898,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     if (owner()) stats.push(['Касса сегодня', money(sum(jt, 'sum'))], ['Мастеру сегодня', money(toMaster(jt) - expHalf(sum(expOn(t), 'sum')))]);
     var out = top('Сегодня, ' + dm(t) + ' · ' + DOWF[dow(t)], '<button class="btn" type="button" data-new="bookings">+ Запись</button><button class="btn dark" type="button" data-new="jobs">+ Работа</button><button class="btn sec" type="button" data-new="expenses">+ Расход</button>' +
       (owner() ? '<button class="btn sec" type="button" data-new="paint">+ Диски на покраску</button>' : ''));
+    out += bayPanel();
     // заявки с сайта и очередь на сайте на «Сегодня» видит и ведёт только владелец
     if (!owner()) fresh = [];
     if (fresh.length) {
@@ -990,6 +991,16 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
       }).join('') + '</div></div>';
   }
   function phoneLink(p) { if (!p) return ''; var d = p.replace(/[^\d+]/g, ''); return '<a href="tel:' + h(d) + '" class="num">' + h(p) + '</a>'; }
+  function bayPanel() {
+    if (booker()) return '';
+    return '<div class="tools" style="margin:12px 0">' + [1,2,3].map(function (n) {
+      var b = S.D.bookings.find(function (x) { return x.bay === n; });
+      var vehicle = b && [carOf(b), b.plate].filter(Boolean).join(' ');
+      return '<button type="button" class="btn sec" ' + (b ? 'data-clear-bay="' + n + '" data-id="' + b.id +
+        '" data-until="' + h(b.bayUntil || '') + '"' : 'disabled') + '>Очистить пост ' + n + '<br><small>' +
+        h(b ? vehicle || 'Запись № ' + b.id : 'Свободен') + '</small></button>';
+    }).join('') + '</div>';
+  }
   function bayLabel(b) {
     if (b.bay === -1) return 'Готово';
     if (b.bay > 0) return 'На посту ' + b.bay;
@@ -1041,6 +1052,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     var active = list.filter(function (b) { return b.status !== 'Отменён'; });
     var off = list.filter(function (b) { return !b.time || SLOTS.indexOf(b.time) < 0; });
     var out = '<div class="stick">' + top('Расписание · ' + dm(d) + ' ' + DOWF[dow(d)], dateNav('sDate', d)) + '</div><p class="muted" style="margin:-8px 0 16px">Записей: ' + active.length + '. Нажмите на свободное время, чтобы записать клиента.</p>';
+    if (d === today()) out += bayPanel();
     out += '<div class="slots">' + SLOTS.map(function (s) {
       var here = list.filter(function (b) { return b.time === s; });
       return '<div class="slot"><time>' + s + '</time><div class="cell">' + (here.length ? here.map(bkCard).join('') : '') +
@@ -2372,6 +2384,17 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button, tr.click, a, .pc'); if (!t) return;
     var d = t.dataset;
+    if (d.clearBay) {
+      t.disabled = true;
+      api('clear-bay', { bay: Number(d.clearBay), id: Number(d.id), until: d.until }).then(function () {
+        toast('Пост ' + d.clearBay + ' свободен'); return load(true);
+      }).catch(function (er) {
+        t.disabled = false;
+        if (er.code === 'bay-changed') { toast('Машина на посту уже изменилась'); load(true); }
+        else toast(errText(er));
+      });
+      return;
+    }
     if (d.bay && M && M.coll === 'bookings') {
       if (M.dirty) { toast('Сначала сохраните изменения записи'); return; }
       var bay = d.bay === 'start' ? Number($('bayChoice').value) : -1;

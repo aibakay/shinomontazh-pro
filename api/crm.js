@@ -169,6 +169,12 @@ module.exports = async function handler(req, res) {
 
     await ensureSeed();
 
+    if (b.action === 'clear-bay') {
+      if (role !== 'owner' && role !== 'master') return send(res, 403, { ok: false, error: 'forbidden' });
+      if (!Number.isSafeInteger(b.id) || b.id < 1 || ![1,2,3].includes(b.bay) || typeof b.until !== 'string') return send(res, 400, { ok: false, error: 'body' });
+      if (!await store.clearBay(b.id, b.bay, b.until)) return send(res, 409, { ok: false, error: 'bay-changed' });
+      return send(res, 200, { ok: true });
+    }
     if (b.action === 'booking-bay') {
       if (role !== 'owner' && role !== 'master') return send(res, 403, { ok: false, error: 'forbidden' });
       if (!Number.isSafeInteger(b.id) || b.id < 1 || ![-1, 1, 2, 3].includes(b.bay)) return send(res, 400, { ok: false, error: 'body' });
