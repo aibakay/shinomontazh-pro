@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src https://radiorecord.hostingradio.ru; base-uri 'none'; form-action 'none'">
+<title>Радио Рекорд</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#cfdae2;font:16px/1.2 system-ui,sans-serif}
+main{display:flex;align-items:center;gap:8px;padding:4px}
+button{color:inherit;background:#18242e;border:1px solid #70808a;padding:6px 9px;border-radius:4px;font:inherit;white-space:nowrap;cursor:pointer}
+input{width:24%;min-width:32px;accent-color:#a7e4ca}
+:focus-visible{outline:2px solid #a7e4ca;outline-offset:1px}
+#error{font-size:13px;margin:0 4px;color:#ffd080}
+</style>
+</head>
+<body>
+<main>
+<button type="button" id="toggle" aria-pressed="false">▶ Радио Рекорд</button>
+<input id="volume" type="range" min="0" max="100" value="35" aria-label="Громкость радио">
+</main>
+<p id="error" role="status"></p>
+<audio id="radio" preload="none"></audio>
+<script>
+var audio = document.getElementById('radio');
+var toggle = document.getElementById('toggle');
+var volume = document.getElementById('volume');
+var error = document.getElementById('error');
+audio.volume = volume.value / 100;
+volume.oninput = function () { audio.volume = volume.value / 100; };
+function stopRadio() {
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+  toggle.textContent = '▶ Радио Рекорд';
+  toggle.setAttribute('aria-pressed', 'false');
+}
+function failed() {
+  stopRadio();
+  error.textContent = 'Эфир недоступен. Попробуйте ещё раз.';
+}
+toggle.onclick = function () {
+  error.textContent = '';
+  if (audio.hasAttribute('src')) { stopRadio(); return; }
+  audio.src = 'https://radiorecord.hostingradio.ru/rr_main96.aacp';
+  toggle.textContent = '■ Подключение…';
+  var playing = audio.play();
+  if (playing) playing.catch(function (e) { if (e.name !== 'AbortError' && audio.hasAttribute('src')) failed(); });
+};
+audio.onplaying = function () {
+  toggle.textContent = '❚❚ Радио Рекорд';
+  toggle.setAttribute('aria-pressed', 'true');
+};
+audio.onerror = function () { if (audio.hasAttribute('src')) failed(); };
+audio.onended = failed;
+</script>
+</body>
+</html>

@@ -487,6 +487,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 .tv-row strong,.tv-row span:last-child{color:var(--tv-accent)}.tv footer{margin-top:2vh;font-size:.65em;color:#cfdae2}
 #tvMessage{flex:1;min-width:0;overflow-wrap:anywhere;text-align:center;color:#a7e4ca;font-weight:600;opacity:0;transition:opacity .5s}
 #tvMessage.motivation{font-size:1.15em}
+#tvRadio{width:clamp(195px,18vw,300px);height:68px;border:0;vertical-align:middle}
 #tvMessage.visible{opacity:1}
 .tv button{color:inherit;background:transparent;border:1px solid #70808a;padding:.4em .8em}
 </style>
@@ -517,7 +518,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
 <section id="tv" class="tv" hidden aria-label="ТВ-табло">
   <header><div><h1>Расписание</h1><small id="tvWindow"></small></div><time class="tv-clock" id="tvClock" aria-label="Время в Симферополе"></time></header>
   <div id="tvRows"></div>
-  <footer><span id="tvSync"></span><span id="tvMessage"></span><button type="button" id="tvLogout">Выйти</button></footer>
+  <footer><span id="tvSync"></span><span id="tvMessage"></span><span id="tvRadioHost"></span><button type="button" id="tvLogout">Выйти</button></footer>
 </section>
 <div class="app" id="app" hidden>
   <header class="mbar">
@@ -682,7 +683,10 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     return api('load').then(function (j) {
       S.role = j.role; S.D = j.data; S.me = j.me || ''; S.staffMe = j.staff ? j.me : '';
       $('login').hidden = true;
-      if (j.role === 'tv' && $('tv').hidden) tvStarted = Date.now();
+      if (j.role === 'tv' && $('tv').hidden) {
+        tvStarted = Date.now();
+        $('tvRadioHost').innerHTML = '<iframe id="tvRadio" title="Радио Рекорд" src="/assets/tv-radio.html"></iframe>';
+      } else if (j.role !== 'tv') $('tvRadioHost').textContent = '';
       $('tv').hidden = j.role !== 'tv';
       $('app').hidden = j.role === 'tv';
       if (j.role === 'tv') {
@@ -698,7 +702,7 @@ button,.btn,.seg,.nav,.pad,.tag{-webkit-user-select:none;user-select:none}
     }).catch(function (e) { if (!$('tv').hidden) $('tvSync').textContent = 'Нет связи · показаны последние данные';
       if (!e.status) console.error('CRM:', e); if (e.status !== 401 && !quiet) { showLogin(); $('loginErr').textContent = errText(e); $('loginErr').hidden = false; } });
   }
-  function showLogin() { S.D = null; $('tv').hidden = true; $('tvRows').textContent = ''; $('app').hidden = true; $('login').hidden = false; closeModal(); pinReset(); }
+  function showLogin() { $('tvRadioHost').textContent = ''; S.D = null; $('tv').hidden = true; $('tvRows').textContent = ''; $('app').hidden = true; $('login').hidden = false; closeModal(); pinReset(); }
 
   // вход: экранная клавиатура, после 4-й цифры код уходит сам; длинный пароль — по ссылке «Войти по паролю»
   var pin = '', pinBusy = false;
