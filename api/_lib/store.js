@@ -126,14 +126,15 @@ function nextBayReset(now = Date.now()) {
 async function clearBay(id, bay, until) {
   if (kind() === 'pg') {
     await pgReady();
-    const r = await pg().query(`update crm_docs set data = data - 'bay' - 'bayUntil', updated_at = now()
+    const r = await pg().query(`update crm_docs set data = (data - 'bayUntil') || '{"bay":-1,"status":"Приехал"}'::jsonb, updated_at = now()
       where coll = 'bookings' and id = $1 and data->>'bay' = $2 and coalesce(data->>'bayUntil','') = $3`, [id, String(bay), until]);
     return !!r.rowCount;
   }
   return withDb(db => {
     const b = (db.docs.bookings || {})[id];
     if (!b || b.bay !== bay || (b.bayUntil || '') !== until) return false;
-    delete b.bay;
+    b.bay = -1;
+    b.status = 'Приехал';
     delete b.bayUntil;
     return true;
   });
