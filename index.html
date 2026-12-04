@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Шиномонтаж PRO — Симферополь, ул. Трансформаторная, 6</title>
 <meta name="description" content="Шиномонтаж до R24 в Симферополе: ремонт и покраска дисков, алмазная проточка, балансировка, сход-развал. Ул. Трансформаторная, 6, ежедневно с 08:00 до 20:00. Онлайн-запись.">
 <meta name="theme-color" content="#0a0a0a">
@@ -123,7 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-0.035em;line-height:0.98}
 p{margin:0}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--m)}
-.sec{padding:clamp(96px,12vw,200px) 0 0}
+.sec{padding:clamp(64px,8vw,126px) 0 0}
 .h2{font-size:var(--step-head)}
 .lead{font-size:var(--step-lead);line-height:1.4}
 .small{font-size:var(--step-small)}
@@ -150,13 +150,13 @@ p{margin:0}
 .cookie a{color:inherit}
 .cookie .btn{flex:none;min-height:42px;padding:0 22px;font-size:var(--step-small)}
 @media (max-width:480px){.cookie{flex-direction:column;align-items:stretch;padding:14px}}
-.season{background:var(--accent);color:#fff}
+.season{background:#242425;color:#fff}.season .btn{background:var(--paper);color:var(--ink-dark)}
 .season .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:52px;padding-top:6px;padding-bottom:6px}
 .season p{font-size:var(--step-small);line-height:1.35}
 .season p b{font-weight:700}
 .season .s-acts{display:flex;align-items:center;gap:4px;flex:none}
-.season .btn{min-height:38px;padding:0 18px;font-size:var(--step-small)}
-.season-x{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .2s}
+.season .btn{min-height:44px;padding:0 18px;font-size:var(--step-small)}
+.season-x{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .2s}
 .season-x:hover{background:var(--accent-deep)}
 @media (max-width:640px){.season .long{display:none}}
 
@@ -176,71 +176,59 @@ p{margin:0}
 .menu-open .burger span:nth-child(2){opacity:0}
 .menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 @media (max-width:980px){
-  .nav{position:absolute;top:100%;left:0;right:0;height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));flex-direction:column;gap:0;padding:8px var(--m) 40px;background:var(--bg);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .45s var(--ease),visibility 0s .45s;overflow:auto}
-  .menu-open .nav{clip-path:inset(0);visibility:visible;transition:clip-path .45s var(--ease)}
+  .nav{position:absolute;top:100%;left:0;right:0;height:calc(100vh - var(--hh));height:calc(100dvh - var(--hh));flex-direction:column;gap:0;padding:8px var(--m) 40px;background:var(--bg);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .2s var(--ease),visibility 0s .2s;overflow:auto}
+  .menu-open .nav{clip-path:inset(0);visibility:visible;transition:clip-path .2s var(--ease)}
   .nav a{font-family:var(--display);font-weight:700;font-size:var(--step-head);letter-spacing:-0.03em;padding:12px 0;opacity:1}
   .burger{display:block}
   .hdr .btn{display:none}
 }
 
-/* первый экран: карточка с протектором и огромное колесо */
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px;min-height:calc(100svh - var(--hh))}
-.card{background:var(--paper);color:var(--ink-dark);display:flex;flex-direction:column;overflow:hidden}
-.tread{display:block;width:100%;height:56px;flex:none}
-.card-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(28px,4vw,64px)}
-.card h1{font-size:clamp(2.25rem,4.4vw,5rem)}
-@media (max-width:900px){.card h1{font-size:clamp(2.25rem,9vw,4.75rem)}}
-.card .lead{max-width:36ch}
-.card .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-.status{display:flex;align-items:center;gap:10px;color:var(--muted-dark);font-weight:500}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
-.dot.on{background:#1f9d55}
-.card-foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 clamp(28px,4vw,64px) 28px}
-.wheel-field{position:relative;background:url(photos/shop-1.jpg) center 30%/cover var(--surface);overflow:hidden;min-height:420px}
-.alignment-entry{position:absolute;z-index:2;top:clamp(16px,3vw,40px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,2vw,24px);background:#121314f5;color:#fff;text-decoration:none;border:1px solid #ffffff50;border-left:4px solid var(--accent)}
-.alignment-entry strong{display:block;font:700 clamp(1.05rem,2vw,2rem)/1.2 var(--display);letter-spacing:-.03em}
-.alignment-entry small{display:block;margin-top:5px;font:500 var(--step-small)/1.4 var(--text);color:#e4e4e4}
-.entry-arrow{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);font-size:23px}
-.alignment-entry:hover,.alignment-entry:focus-visible{background:#242527;border-color:#fff}
-@media(min-width:981px) and (max-width:1180px){.hdr .wrap{gap:12px}.nav{gap:12px}}
-.wheel-field svg{display:none!important;position:absolute;width:118vh;height:118vh;min-width:640px;min-height:640px;left:14%;top:7%}
-.spin-hint{position:absolute;left:24px;bottom:22px;color:var(--muted);max-width:22ch}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;gap:0;padding:0 12px 12px}
-  .wheel-field{order:-1;height:48svh;min-height:300px}
-  .wheel-field svg{width:120vw;height:120vw;min-width:0;min-height:0;left:12%;top:4%}
-  .card{margin-top:-24px;position:relative;z-index:1}
-  .tread{height:40px}
-  .spin-hint{display:none}
-}
-
-/* первый экран: цена по радиусу прямо в карточке */
-.card-body{gap:24px}
-.hq{display:grid;gap:8px;background:#e6e4df;padding:18px 20px 16px;max-width:560px}
-.hq-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.hq-lbl{font-weight:600}
+/* Первый экран и быстрый расчёт */
+.hero{max-width:1536px;margin:auto;padding:0 var(--m);display:grid;grid-template-columns:1.04fr 1fr}
+.hero-copy{background:var(--paper);color:var(--ink-dark);padding:clamp(28px,4.2vw,72px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,2vw,32px);min-width:0}
+.hero-location{color:var(--muted-dark);font-size:var(--step-small);font-weight:600;text-decoration:none}
+.hero-location:hover{text-decoration:underline}
+.hero h1{font-size:clamp(2rem,4.4vw,4.75rem);letter-spacing:-.055em;line-height:1.06}
+.hero h1 span{display:block;color:var(--accent)}
+.hero .lead{max-width:36ch;font-size:clamp(1.05rem,1.35vw,1.32rem);color:#454442}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.hero .acts .link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-small)}
+.hero-visual{display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative;background:#19191b;color:#fff;text-decoration:none;min-width:0}
+.hero-photo{display:block;position:relative;min-height:250px;overflow:hidden}
+.hero-photo img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:68% 50%}
+.hero-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,3vw,48px)}
+.hero-caption strong{display:block;font:600 clamp(1.02rem,1.6vw,1.55rem)/1.3 var(--display);letter-spacing:-.035em}
+.hero-caption small{display:block;margin-top:3px;color:#c6c5c3;font-size:var(--step-small)}
+.entry-arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);font-size:23px}
+.hq{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr) auto;gap:12px clamp(18px,3vw,52px);align-items:center;padding:clamp(22px,3vw,44px);background:#252526}
+.hq h2{font-size:clamp(1.1rem,1.55vw,1.5rem);line-height:1.25}
+.hq-lbl,.hq-more{color:#c6c5c3;font-size:var(--step-small);margin-top:5px}
 .hq-r{display:flex;flex-wrap:wrap;gap:5px}
-.hq-r button{width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink-dark);font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
-.hq-r button:hover{background:var(--f-silver)}
-.hq-r button:active{transform:scale(.92)}
-.hq-r button[aria-pressed=true]{background:var(--accent);color:#fff}
-.hq-sum{font-family:var(--display);font-weight:700;font-size:clamp(2rem,1.5rem + 1.4vw,2.75rem);letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
-.hq-sum span::before{content:"от ";font-size:.45em;letter-spacing:0;vertical-align:.5em;margin-right:.1em}
-.hq-more{color:var(--muted-dark);font-size:var(--step-small)}
+.hq-r button{min-width:44px;height:44px;padding:0 6px;border:0;border-radius:999px;background:#3a3a3c;color:white;font-size:14px;font-weight:600;cursor:pointer}
+.hq-r button[aria-pressed=true]{background:var(--paper);color:#171717}
+.hq-sum{font:700 clamp(1.65rem,2.4vw,2.8rem)/1.1 var(--display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hq-result .link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--step-small)}
+.tread{display:block;width:100%;height:56px;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.dot.on{background:#1f894c}
+@media(min-width:981px) and (max-width:1180px){.hdr .wrap,.nav{gap:12px}.nav{font-size:1rem}}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr}.hero-copy{padding:24px}.hero h1{font-size:clamp(1.8rem,4.25vw,2.8rem)}.hq{grid-template-columns:1fr auto}.hq-controls{grid-row:2;grid-column:1/-1}}
+@media(max-width:660px){.hero{display:flex;flex-direction:column;padding:0}.hero-copy{padding:28px var(--m);gap:17px}.hero h1{font-size:clamp(2.1rem,8vw,3.3rem)}.hero-photo{min-height:0;height:clamp(180px,47vw,285px)}.hero-photo img{object-position:62% 48%}.hero-caption{padding:14px var(--m)}.hq{padding:24px var(--m);gap:14px}.hq-result{text-align:right}.hero-location{font-size:.875rem}}
+@media(hover:hover) and (pointer:fine){.hero-visual:hover .entry-arrow{transform:translateX(3px)}.hq-r button:not([aria-pressed=true]):hover{background:#505052}}
+.entry-arrow{transition:transform .18s ease-out}
+
 /* очередь на сегодня */
-.today{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:586px}
+.today{display:grid;grid-template-columns:12px 1fr;align-items:start;gap:8px 10px}.today .td-slots{grid-column:2}
 .today .dot{position:relative;width:12px;height:12px}
-.today .dot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1f9d55;animation:ping 2s var(--ease) infinite}
-@keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
-.td-txt{flex:1 1 240px;min-width:0}
+
+.td-txt{flex:1 1 100%;min-width:0}
 .today>.dot{align-self:flex-start;margin-top:7px}
-.td-txt b{display:block;font-weight:600;line-height:1.3}
+.td-txt b{display:block;font-size:var(--step-small);font-weight:600;line-height:1.4}
 .td-txt span{display:block;color:var(--muted-dark);font-size:var(--step-small)}
 .td-slots{display:flex;flex-wrap:wrap;gap:6px}
-.td-slots button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink-dark);color:#fff;font-weight:600;font-size:var(--step-small);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
-.td-slots button:hover{background:var(--accent)}
+.td-slots button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#deddd8;color:var(--ink-dark);font-weight:600;font-size:var(--step-small);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){.td-slots button:hover{background:#cdccc5}}
 .td-slots button:active{transform:scale(.95)}
-@media (max-width:420px){.hq{padding:16px}.hq-r button{width:34px;height:34px;font-size:12px}}
 
 /* к сезону: пакет, хранение, напоминание */
 .pack{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:48px;align-items:stretch}
@@ -305,25 +293,18 @@ p{margin:0}
 .crew span{display:block;color:var(--muted);font-size:var(--step-small)}
 @media (max-width:860px){.team{display:block}.team-box{width:86vw;margin:0 0 32px -10vw}.crew li{width:104px}.crew img{width:104px;height:104px}}
 
-/* что мы делаем: круг, срезанный краем, и точки-мотивы */
-#services{background:linear-gradient(rgba(10,10,10,.72),rgba(10,10,10,.72)),url(photos/shop-2.jpg) center/cover var(--bg)}
-.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
-.feat-disc{grid-column:1/6;position:relative;aspect-ratio:1;max-height:78svh;margin-left:-18%;border-radius:50%;background:var(--accent);overflow:hidden}
-.feat-disc svg{position:absolute;inset:0;width:100%;height:100%}
-.feat-body{grid-column:7/13}
-.points{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 48px;margin:56px 0 0;padding:0;list-style:none}
-.points h3{font-family:var(--text);font-weight:600;font-size:clamp(1.125rem,1rem + .45vw,1.375rem);letter-spacing:0;line-height:1.3;display:flex;gap:10px;align-items:baseline}
-.points h3::before{content:"";width:.7em;height:.7em;border-radius:50%;flex:none;background:var(--c,var(--accent));transform:translateY(.05em)}
-.points li:nth-child(3n+2){--c:var(--f-silver)}
-.points li:nth-child(3n){--c:var(--f-gold)}
-.points p{margin-top:6px;color:var(--muted)}
-.points b{color:var(--ink);font-weight:600}
-@media (max-width:1100px){.points{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){
-  .feat{display:block}
-  .feat-disc{width:82vw;margin:0 0 40px -18vw;max-height:60svh}
-  .points{grid-template-columns:1fr;gap:28px;margin-top:32px}
-}
+/* Каталог услуг */
+#services{padding-block:clamp(54px,7vw,106px);margin-top:clamp(36px,5vw,80px);background:#e8e7e2;color:var(--ink-dark)}
+.feat{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,2fr);gap:clamp(32px,5vw,84px)}
+.feat-title{display:flex;flex-direction:column;align-items:flex-start;gap:40px}
+.feat-disc{position:relative;width:min(78%,250px);aspect-ratio:1;border-radius:50%;background:var(--accent)}
+.feat-disc svg{width:100%;height:100%}
+.points{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,3vw,52px)}
+.points h3{font:600 clamp(1.05rem,1.35vw,1.35rem)/1.22 var(--text);letter-spacing:-.02em}
+.points p{margin-top:6px;color:#545350;font-size:var(--step-small)}
+.points b{display:block;color:var(--ink-dark);font-weight:600;margin-top:3px}
+@media(max-width:760px){.feat{display:block}.feat-title{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:26px}.feat-disc{width:76px}.points{gap:24px 16px}}
+@media(max-width:440px){.points{grid-template-columns:1fr}.points li{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.points p{margin:0}}
 
 /* цена по радиусу: живая штука */
 .price-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
@@ -340,11 +321,11 @@ p{margin:0}
 .tg::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);transition:background .25s}
 .tg[aria-pressed=true]{background:var(--f-silver);color:var(--ink-dark)}
 .tg[aria-pressed=true]::before{background:var(--accent)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
 .tile{display:flex;flex-direction:column;background:var(--tb);color:var(--ti)}
-.tile:nth-child(1){--tb:var(--f-silver);--td:var(--f-silver-deep);--ti:var(--ink-dark);min-height:300px}
-.tile:nth-child(2){--tb:var(--f-gold);--td:var(--f-gold-deep);--ti:var(--ink-dark);min-height:380px}
-.tile:nth-child(3){--tb:var(--f-blue);--td:var(--f-blue-deep);--ti:#fff;min-height:460px}
+.tile:nth-child(1){--tb:var(--f-silver);--td:var(--f-silver-deep);--ti:var(--ink-dark);min-height:260px}
+.tile:nth-child(2){--tb:var(--f-gold);--td:var(--f-gold-deep);--ti:var(--ink-dark);min-height:260px}
+.tile:nth-child(3){--tb:var(--f-blue);--td:var(--f-blue-deep);--ti:#fff;min-height:260px}
 .tile-in{flex:1;padding:28px}
 .tile h3{font-size:var(--step-lead);letter-spacing:-0.02em}
 .tile .sum{font-family:var(--display);font-weight:700;font-size:var(--step-head);letter-spacing:-0.04em;line-height:1;margin:14px 0 18px;font-variant-numeric:tabular-nums}
@@ -565,20 +546,20 @@ td.na{color:#6b6b6b}
 body.locked{overflow:hidden}
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
 .modal[hidden]{display:none}
-.m-back{position:absolute;inset:0;background:rgba(0,0,0,.82);animation:fade .3s}
+.m-back{position:absolute;inset:0;background:rgba(0,0,0,.82);animation:fade .18s}
 @keyframes fade{from{opacity:0}}
-.m-card{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .5s var(--ease);overscroll-behavior:contain} /* taste-skill-ignore: диалог парит над страницей */
-@keyframes pop{from{opacity:0;transform:translateY(40px)}}
+.m-card{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .22s var(--ease);overscroll-behavior:contain} /* taste-skill-ignore: диалог парит над страницей */
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
 @media (max-width:560px){.modal{padding:0;align-items:end}.m-card{max-height:94vh;max-height:94dvh;padding:22px 18px}}
 .m-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface-2);font-size:26px;line-height:1;cursor:pointer;transition:background .2s,transform .3s var(--ease)}
 .m-x:hover{background:var(--accent);transform:rotate(90deg)}
 .m-prog{height:6px;background:var(--surface-2);margin:8px 56px 24px 0;border-radius:999px;overflow:hidden}
-.m-prog i{display:block;height:100%;width:25%;background:var(--accent);border-radius:999px;transition:width .5s var(--ease)}
-.m-step{border:0;margin:0;padding:0;min-width:0;animation:slideIn .4s var(--ease)}
+.m-prog i{display:block;height:100%;transform-origin:left;transform:scaleX(.25);background:var(--accent);border-radius:999px;transition:transform .18s var(--ease)}
+.m-step{border:0;margin:0;padding:0;min-width:0;animation:slideIn .18s var(--ease)}
 .m-step[hidden]{display:none}
 .m-step.back{animation-name:slideBack}
-@keyframes slideIn{from{opacity:0;transform:translateX(30px)}}
-@keyframes slideBack{from{opacity:0;transform:translateX(-30px)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(10px)}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-10px)}}
 .m-step h3{font-size:var(--step-lead);letter-spacing:-0.02em;line-height:1.15;margin-bottom:8px}
 .m-hint{color:var(--muted);margin-bottom:20px;font-size:var(--step-small)}
 .m-lbl{font-weight:600;margin:20px 0 10px}
@@ -644,19 +625,22 @@ body.locked{overflow:hidden}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
 
 /* появление: части каждого блока по очереди */
-.js .st>*{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--n,0) * 80ms)}
+.js .st>*{opacity:.9;transform:translateY(6px);transition:opacity .22s ease-out,transform .22s ease-out}
 .js .st.in>*{opacity:1;transform:none}
-.js .rise{opacity:0;transform:scale(.9);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.js .rise{opacity:.92;transform:scale(.99);transition:opacity .25s ease-out,transform .25s ease-out}
 .js .rise.in{opacity:1;transform:none}
 
-/* сцены прокрутки (GSAP): заголовки выезжают по словам из-под маски; плавная прокрутка (Lenis) */
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .16em;margin:-.06em 0 -.16em}
-.w>span{display:inline-block}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-[data-lenis-prevent]{overscroll-behavior:contain}
 
+
+button,.btn,.hero-visual{touch-action:manipulation}
+.mbar:not(.show),.fab:not(.show){visibility:hidden}
+.menu-open .mbar,.menu-open .fab,.locked .mbar,.locked .fab{visibility:hidden}
+@media(max-width:760px){
+  .mbar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .cookie{bottom:calc(12px + env(safe-area-inset-bottom))}
+  body:has(.mbar.show) .cookie{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .m-card{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .st>*,.js .rise{opacity:1;transform:none}
@@ -719,7 +703,7 @@ html.lenis,html.lenis body{height:auto}
     <a href="#top" class="logo" aria-label="Шиномонтаж PRO — наверх"><i></i>Шиномонтаж PRO</a>
     <nav class="nav" id="nav" aria-label="Разделы">
       <a href="#services">Услуги</a>
-      <a href="/razval-shozhdenie.html">4D-развал-схождение</a>
+      <a href="razval-shozhdenie.html">4D-развал-схождение</a>
       <a href="#calc">Цены</a>
       <a href="#discs">Диски</a>
       <a href="#faq">Вопросы</a>
@@ -731,48 +715,37 @@ html.lenis,html.lenis body{height:auto}
 </header>
 
 <main>
-<section class="hero">
-  <div class="card">
-    <svg class="tread" aria-hidden="true"><rect width="100%" height="100%" fill="url(#treadP)"/></svg>
-    <div class="card-body st">
-      <div class="today" id="today" aria-live="polite">
-        <span class="dot" data-open-dot></span>
-        <div class="td-txt"><b id="tdTitle">Ежедневно с 08:00 до 20:00</b><span id="tdSub"></span></div>
-        <div class="td-slots" id="tdSlots"></div>
-      </div>
-      <h1>Шиномонтаж до R24</h1>
-      <p class="lead">Шиномонтаж, балансировка, ремонт и покраска дисков. Легковые, кроссоверы и внедорожники. Симферополь, ул.&nbsp;Трансформаторная,&nbsp;6.</p>
-      <div class="hq">
-        <div class="hq-top"><span class="hq-lbl">Шиномонтаж, легковой, <span id="hqR2">R17</span></span><p class="hq-sum"><span id="hqSum">2 400 ₽</span></p></div>
-        <div class="hq-r" id="hqR" role="group" aria-label="Радиус диска"></div>
-        <p class="hq-more" id="hqMore">Кроссовер 2 400 ₽ · внедорожник 3 200 ₽</p>
-      </div>
-      <div class="acts">
-        <a href="#contacts" class="btn" data-book>Записаться онлайн <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-copy">
+    <a class="hero-location" href="#workshop-map">Симферополь · Трансформаторная, 6</a>
+    <h1 id="heroTitle">Шиномонтаж <span>до R24</span></h1>
+    <p class="lead">Переобуем машину, отбалансируем колёса и приведём диски в порядок.</p>
+    <div class="acts">
+      <a href="#contacts" class="btn" data-book>Записаться онлайн <span aria-hidden="true">→</span></a>
+      <a href="#quick-price" class="link">К ценам</a>
     </div>
-    <div class="card-foot">
-      <a href="#calc" class="link">Узнать цену</a>
-      <a href="#price" class="link">Весь прайс</a>
-      <a href="#contacts" class="link">Как доехать</a>
+    <div class="today" id="today" aria-live="polite">
+      <span class="dot" data-open-dot></span>
+      <div class="td-txt"><b id="tdTitle">Ежедневно с 08:00 до 20:00</b><span id="tdSub"></span></div>
+      <div class="td-slots" id="tdSlots"></div>
     </div>
   </div>
-  <div class="wheel-field">
-    <a class="alignment-entry" href="/razval-shozhdenie.html">
-      <span><strong>4D-развал-схождение</strong><small>Проверка от 700 ₽ · Цены и запись</small></span>
-      <span class="entry-arrow" aria-hidden="true">→</span>
-    </a>
-    <svg aria-hidden="true" viewBox="0 0 200 200" id="heroWheel" style="--rim:#c9ccd2">
-      <g id="spinA"><use href="#rimBack" width="200" height="200"/></g>
-      <use href="#caliper" width="200" height="200"/>
-      <g id="spinB"><use href="#rimFront" width="200" height="200"/></g>
-    </svg>
+  <a class="hero-visual" href="razval-shozhdenie.html">
+    <span class="hero-photo"><img src="assets/alignment.webp" width="1400" height="933" fetchpriority="high" alt=""></span>
+    <span class="hero-caption"><span><strong>4D-развал-схождение</strong><small>Проверка на стенде от 700 ₽</small></span><span class="entry-arrow" aria-hidden="true">↗</span></span>
+  </a>
+  <div class="hq" id="quick-price">
+    <div><h2>Цена за 4 колеса</h2><p class="hq-lbl">Легковой автомобиль · <span id="hqR2">R17</span></p></div>
+    <div class="hq-controls"><div class="hq-r" id="hqR" role="group" aria-label="Радиус диска"></div><p class="hq-more" id="hqMore">Балансировка входит в стоимость</p></div>
+    <div class="hq-result"><p class="hq-sum" id="hqSum" aria-live="polite">2 400 ₽</p><a href="#price" class="link">Весь прайс</a></div>
   </div>
 </section>
 
 <section class="sec" id="services">
   <div class="wrap feat">
-    <div class="feat-disc rise" data-gs aria-hidden="true">
+    <div class="feat-title">
+      <h2 class="h2">Услуги</h2>
+      <div class="feat-disc" aria-hidden="true">
       <svg viewBox="0 0 400 400">
         <defs><path id="sidewall" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
         <g class="sidewall">
@@ -782,13 +755,11 @@ html.lenis,html.lenis body{height:auto}
         <svg x="110" y="110" width="180" height="180" viewBox="0 0 200 200" style="--rim:#f2f1ee"><use href="#rimBack" width="200" height="200"/><use href="#rimFront" width="200" height="200"/></svg>
       </svg>
     </div>
+    </div>
     <div class="feat-body">
-      <div class="st">
-        <h2 class="h2">Услуги</h2>
-      </div>
-      <ul class="points st">
+      <ul class="points">
         <li><h3>Шиномонтаж</h3><p>Легковые, кроссоверы и внедорожники, диски до R24. Цена за комплект. <b>От 1 600 ₽</b></p></li>
-        <li id="alignment"><h3><a href="/razval-shozhdenie.html">4D-развал-схождение</a></h3><p>Проверка от 700 ₽, передняя ось от 1 500 ₽, две оси от 2 500 ₽. <b>От 700 ₽</b></p></li>
+        <li id="alignment"><h3><a href="razval-shozhdenie.html">4D-развал-схождение</a></h3><p>Проверка и регулировка углов установки колёс на стенде. <b>От 700 ₽</b></p></li>
         <li><h3>Шины с индексом «C»</h3><p>Усиленные шины фургонов и микроавтобусов. <b>700 ₽ за колесо</b></p></li>
         <li><h3>Балансировка</h3><p>Отдельно, без шиномонтажа, за комплект. Колёса от R13 до R22. <b>От 1 200 ₽</b></p></li>
         <li><h3>Ремонт дисков</h3><p>Правим литые и штампованные диски. <b>От 500 ₽</b></p></li>
@@ -1100,7 +1071,7 @@ html.lenis,html.lenis body{height:auto}
       </form>
     </div>
 
-    <div class="find">
+    <div class="find" id="workshop-map">
       <div class="find-info st">
         <h3>Как нас найти</h3>
         <dl>
@@ -1153,7 +1124,7 @@ html.lenis,html.lenis body{height:auto}
 <button type="button" class="btn fab" id="fab" data-book>Записаться онлайн</button>
 
 <!-- Окно онлайн-записи. Отправка заявки — функция sendLead в скрипте -->
-<div class="modal" id="book" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+<div class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
   <div class="m-back" data-close></div>
   <div class="m-card">
     <button type="button" class="m-x" data-close aria-label="Закрыть">×</button>
@@ -1222,10 +1193,10 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </div>
 
-<!-- Анимации прокрутки: GSAP + ScrollTrigger и плавная прокрутка Lenis. Если библиотеки не загрузятся, сайт работает на своих простых появлениях. -->
+<!-- Анимация фотографий и дисков на больших экранах. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -1233,9 +1204,7 @@ html.lenis,html.lenis body{height:auto}
   function fill(id, nodes) { var box = $(id); box.innerHTML = ''; nodes.forEach(function (n) { box.appendChild(n); }); }
   function paint(id, color) { $(id).style.setProperty('--rim', color); }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia('(pointer: fine)').matches;
   var GS = !reduce && !!(window.gsap && window.ScrollTrigger); // сцены GSAP включены
-  var lenis = null, kick = { v: 0 };
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   $('year').textContent = new Date().getFullYear();
   // цели Яндекс Метрики (номер счётчика — METRIKA_ID в начале страницы)
@@ -1260,14 +1229,17 @@ html.lenis,html.lenis body{height:auto}
   function onScroll() { var y = window.scrollY; mbar.classList.toggle('show', y > 400); fab.classList.toggle('show', y > innerHeight * 0.9); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var burger = $('burger');
-  function menu(open) { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; if (lenis) { if (open) lenis.stop(); else lenis.start(); } }
+  function menu(open) { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { menu(false); burger.focus(); }
+  });
+  window.matchMedia('(max-width:980px)').addEventListener('change', function (e) { if (!e.matches) menu(false); });
   burger.onclick = function () { menu(!document.body.classList.contains('menu-open')); };
   document.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
 
   // ---- Появление: части каждого блока по очереди
   // элементы со сценами GSAP не участвуют в простом появлении
   if (GS) document.querySelectorAll('[data-gs]').forEach(function (n) { n.classList.remove('st', 'rise'); });
-  document.querySelectorAll('.st').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--n', i); }); });
   var navLinks = {};
   document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
   if ('IntersectionObserver' in window) {
@@ -1328,19 +1300,11 @@ html.lenis,html.lenis body{height:auto}
     if (calc.az) { tot += 1000; pre = 'от '; lines.push('Азот от 1 000 ₽'); }
     return { total: pre + fmt(tot), lines: lines };
   }
-  var shown = [0, 0, 0];
-  function countTo(node, from, to, prefix, done) {
-    if (reduce) { node.textContent = prefix + fmt(to); return done(to); }
-    var t0 = performance.now();
-    (function step(t) {
-      var k = Math.min(1, (t - t0) / 500); k = 1 - Math.pow(1 - k, 3);
-      node.textContent = prefix + fmt(from + (to - from) * k);
-      if (k < 1) requestAnimationFrame(step); else done(to);
-    })(t0);
-  }
+
+
   function renderCalc(focusIdx) {
     fill('radii', R.map(function (r, i) {
-      var b = el('button', { type: 'button', 'class': 'rad', 'aria-pressed': String(i === calc.cr), 'aria-label': 'Радиус R' + r }, 'R' + r.replace('–14', ''));
+      var b = el('button', { type: 'button', 'class': 'rad', 'aria-pressed': String(i === calc.cr), 'aria-label': 'Радиус R' + r }, 'R' + r);
       b.style.setProperty('--d', (46 + i * 4) + 'px');
       b.onclick = function () { calc.cr = i; renderCalc(i); };
       return b;
@@ -1348,7 +1312,7 @@ html.lenis,html.lenis body{height:auto}
     if (focusIdx != null) $('radii').children[focusIdx].focus();
     fill('toggles', [['Азот', 'az']].map(function (t) {
       var b = el('button', { type: 'button', 'class': 'tg', 'aria-pressed': String(calc[t[1]]) }, t[0]);
-      b.onclick = function () { calc[t[1]] = !calc[t[1]]; renderCalc(); };
+      b.onclick = function () { calc[t[1]] = !calc[t[1]]; renderCalc(); $('toggles').firstElementChild.focus({ preventScroll: true }); };
       return b;
     }));
     var box = $('tiles');
@@ -1363,10 +1327,9 @@ html.lenis,html.lenis body{height:auto}
     TN.forEach(function (name, ct) {
       var tile = box.children[ct], q = quote(ct, calc.cr), sum = tile.querySelector('.sum'), ul = tile.querySelector('ul'), btn = tile.querySelector('button');
       ul.innerHTML = '';
-      if (!q) { sum.textContent = 'По запросу'; shown[ct] = 0; ul.appendChild(el('li', {}, 'Для R' + R[calc.cr] + ' цену уточним')); }
+      if (!q) { sum.textContent = 'По запросу'; ul.appendChild(el('li', {}, 'Для R' + R[calc.cr] + ' цену уточним')); }
       else {
-        var to = parseInt(q.total.replace(/\D/g, ''), 10), pre = q.total.indexOf('от') === 0 ? 'от ' : '';
-        countTo(sum, shown[ct], to, pre, function (v) { shown[ct] = v; });
+        sum.textContent = q.total;
         q.lines.forEach(function (l) { ul.appendChild(el('li', {}, l)); });
       }
       btn.innerHTML = '<span>Записаться: ' + name + ', R' + R[calc.cr] + '</span><span aria-hidden="true">→</span>';
@@ -1375,21 +1338,19 @@ html.lenis,html.lenis body{height:auto}
   }
 
   // ---- Первый экран: цена по радиусу (легковой, балансировка входит) и пакет «под ключ»
-  var heroShown = 0;
   function priceOr(v) { return v == null ? 'по запросу' : fmt(v); }
   function renderHero() {
     var cr = calc.cr, box = $('hqR');
     if (!box.children.length) {
-      R.slice(0, 9).forEach(function (r, i) {
-        var b = el('button', { type: 'button', 'aria-label': 'Радиус R' + r }, 'R' + r.replace('13–', ''));
+      R.forEach(function (r, i) {
+        var b = el('button', { type: 'button', 'aria-label': 'Радиус R' + r }, 'R' + r);
         b.onclick = function () { calc.cr = i; renderCalc(); goal('hero_radius'); };
         box.appendChild(b);
       });
     }
     Array.prototype.forEach.call(box.children, function (b, i) { b.setAttribute('aria-pressed', String(i === cr)); });
     var v = MT[0][cr];
-    if (v == null) { $('hqSum').textContent = 'по запросу'; heroShown = 0; }
-    else countTo($('hqSum'), heroShown, v, '', function (x) { heroShown = x; });
+    $('hqSum').textContent = priceOr(v);
     $('hqR2').textContent = 'R' + R[cr];
     $('hqMore').textContent = 'Кроссовер ' + priceOr(MT[1][cr]) + ' · внедорожник ' + priceOr(MT[2][cr]) + '.';
     var pk = MT[0][cr];
@@ -1520,7 +1481,7 @@ html.lenis,html.lenis body{height:auto}
       var b = el('button', { type: 'button', 'class': 'opt', 'aria-pressed': String(bk.service === s[0]) });
       b.appendChild(el('i', { 'aria-hidden': 'true' }));
       var t = el('span', {}, s[0]); t.appendChild(el('small', {}, s[1])); b.appendChild(t);
-      b.onclick = function () { bk.service = s[0]; render(); setTimeout(function () { go(1); }, 220); };
+      b.onclick = function () { bk.service = s[0]; render(); go(1); };
       return b;
     }));
     fill('oCar', TN.map(function (t) { return pill(t, bk.car === t, function () { bk.car = t; render(); }); }));
@@ -1551,7 +1512,7 @@ html.lenis,html.lenis body{height:auto}
     steps.forEach(function (f) { f.hidden = Number(f.dataset.step) !== s; f.classList.toggle('back', !!back); });
     var done = s === 4, quick = s === QS;
     $('mTop').style.visibility = done || quick ? 'hidden' : '';
-    if (!quick) $('mProg').style.width = ((s + 1) * 25) + '%';
+    if (!quick) $('mProg').style.transform = 'scaleX(' + Math.min(1, (s + 1) / 4) + ')';
     $('mNav').hidden = done || quick || s === 0;
     $('mNext').textContent = s === 3 ? 'Отправить заявку' : 'Далее';
     if (!back || s !== 2) { $('mFail').classList.remove('show'); $('mFail').textContent = FAIL_TXT; }
@@ -1561,11 +1522,17 @@ html.lenis,html.lenis body{height:auto}
       $('qkHint').textContent = bk.time ? 'Оставьте имя и телефон, ' + (on ? 'перезвоним и подтвердим время.' : 'утром перезвоним и подтвердим время.') : on ? 'Оставьте имя и телефон. Мастер перезвонит и предложит время.' : 'Сейчас мы закрыты. Оставьте имя и телефон, перезвоним после 08:00.';
     }
     modal.setAttribute('aria-labelledby', quick ? 'qkTitle' : 'bookTitle');
-    var first = stepEl(s).querySelector(s === 3 || quick ? 'input' : 'button[aria-pressed=true], button, input');
-    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
+    var heading = stepEl(s).querySelector('h3');
+    if (heading) {
+      if (!heading.id) heading.id = 'bookStep' + s;
+      heading.tabIndex = -1;
+      modal.setAttribute('aria-labelledby', heading.id);
+    }
+    var first = window.matchMedia('(pointer:coarse)').matches && heading ? heading : stepEl(s).querySelector(s === 3 || quick ? 'input' : 'button[aria-pressed=true], button, input');
+    if (first && !modal.hidden) first.focus({ preventScroll: true });
     modal.querySelector('.m-card').scrollTop = 0;
   }
-  function shake(id) { var c = $(id); if (c.animate) c.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 300); }
+  function shake(id) { var c = $(id); if (!reduce && c.animate) c.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 300); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1652,11 +1619,11 @@ html.lenis,html.lenis body{height:auto}
       if (had && !bk.time && step === QS) go(QS); // выбранное на плашке время успели занять
     });
     lastFocus = document.activeElement;
-    modal.hidden = false; document.body.classList.add('locked'); menu(false); if (lenis) lenis.stop();
+    modal.hidden = false; document.body.classList.add('locked'); menu(false);
     go(QS); goal('book_open');
   }
   function closeBook() {
-    modal.hidden = true; document.body.classList.remove('locked'); if (lenis) lenis.start();
+    modal.hidden = true; document.body.classList.remove('locked');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   document.addEventListener('click', function (e) {
@@ -1668,7 +1635,7 @@ html.lenis,html.lenis body{height:auto}
     if (modal.hidden) return;
     if (e.key === 'Escape') closeBook();
     if (e.key === 'Tab') { // фокус не уходит из окна
-      var f = Array.prototype.filter.call(modal.querySelectorAll('button, input, textarea'), function (n) { return n.offsetParent !== null && !n.disabled && n.tabIndex !== -1; });
+      var f = Array.prototype.filter.call(modal.querySelectorAll('button, input, textarea, a[href]'), function (n) { return n.offsetParent !== null && !n.disabled && n.tabIndex !== -1; });
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -1776,95 +1743,20 @@ html.lenis,html.lenis body{height:auto}
     }
   }
 
-  // ---- Колесо на первом экране: крутится, быстрее при прокрутке; цвет диска медленно сменяется
-  if (!reduce) {
-    var spins = [$('spinA'), $('spinB')], ang = 0, boost = 0, lastY = scrollY, lastT = performance.now();
-    (function frame(t) {
-      var dt = Math.min(64, t - lastT); lastT = t;
-      var y = scrollY; boost = boost * 0.9 + Math.abs(y - lastY) * 0.45; lastY = y;
-      ang = (ang + dt * 0.022 + boost + kick.v * dt / 16) % 360;
-      if (y < innerHeight * 1.2) spins.forEach(function (g) { g.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' 100 100)'); });
-      requestAnimationFrame(frame);
-    })(lastT);
-    var hw = $('heroWheel'), hc = 0, CYCLE = ['#c9ccd2', '#3c3f46', '#c49a3c', '#ebe9e4', '#2456b8'];
-    hw.style.transition = '--rim 1.6s ease';
-    setInterval(function () { if (document.hidden) return; hc = (hc + 1) % CYCLE.length; hw.style.setProperty('--rim', CYCLE[hc]); }, 5500);
-    // боковина у круга в разделе услуг медленно вращается
-    var side = document.querySelector('.sidewall');
-    if (side && side.animate) side.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 60000, iterations: Infinity });
-    side.style.transformOrigin = '200px 200px';
-  }
-
-  // ---- Сцены прокрутки (GSAP + ScrollTrigger) и плавная прокрутка на ПК (Lenis)
-  if (GS) {
+  // На больших экранах движение сопровождает только изображения.
+  if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis && fine) {
-      lenis = new Lenis({ lerp: 0.1 });
-      document.documentElement.classList.add('lenis', 'lenis-smooth');
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-      document.addEventListener('click', function (e) { // ссылки-якоря едут плавно, с учётом шапки
-        var a = e.target.closest('a[href^="#"]');
-        if (!a || e.defaultPrevented || a.hasAttribute('data-book')) return;
-        var id = a.getAttribute('href').slice(1), t = id === 'top' ? 0 : $(id);
-        if (t == null) return;
-        e.preventDefault();
-        lenis.scrollTo(t, { offset: t === 0 ? 0 : -(document.querySelector('.hdr').offsetHeight + 12), duration: 1.3 });
-      });
-    }
-
-    // заголовки выезжают по словам из-под маски
-    function words(h) {
-      if (!h || h.children.length) return [];
-      var parts = h.textContent.trim().split(' ');
-      h.textContent = '';
-      return parts.map(function (p, i) {
-        var o = el('span', { 'class': 'w' }), s = el('span', {}, p);
-        o.appendChild(s); h.appendChild(o);
-        if (i < parts.length - 1) h.appendChild(document.createTextNode(' '));
-        return s;
-      });
-    }
-    gsap.from(words(document.querySelector('.card h1')), { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: 0.09, delay: 0.1 });
-    document.querySelectorAll('.h2, .c-list h2').forEach(function (h) {
-      var w = words(h);
-      if (w.length) gsap.from(w, { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07, scrollTrigger: { trigger: h, start: 'top 90%' } });
+    gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', function () {
+      var intro = gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform' } });
+      intro.from('.hero-photo img', { scale: 1.055, duration: .65 }, 0)
+           .from('.hero-caption .entry-arrow', { x: -7, duration: .28 }, .16);
+      gsap.from('.feat-disc svg', { rotation: -28, transformOrigin: '50% 50%', ease: 'none',
+        scrollTrigger: { trigger: '.feat-disc', start: 'top 90%', end: 'center 55%', scrub: .3 } });
+      gsap.from('.c-wheel', { xPercent: 9, rotation: 20, ease: 'none',
+        scrollTrigger: { trigger: '#colors', start: 'top 85%', end: 'center 65%', scrub: .3 } });
     });
-
-    // первый экран: колесо вкатывается слева и тормозит, при прокрутке уходит медленнее страницы
-    var hw = $('heroWheel');
-    gsap.from(hw, { xPercent: -60, duration: 2, ease: 'power3.out' });
-    gsap.fromTo(kick, { v: 10 }, { v: 0, duration: 2, ease: 'power3.out' });
-    var heroOut = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to(hw, { yPercent: 16, ease: 'none', scrollTrigger: heroOut });
-    gsap.to('.card-body', { y: -60, ease: 'none', scrollTrigger: heroOut });
-
-    // услуги: красный круг раскручивается и вырастает
-    gsap.fromTo('.feat-disc', { scale: 0.5, rotation: -150 }, { scale: 1, rotation: 0, ease: 'none', scrollTrigger: { trigger: '.feat', start: 'top 95%', end: 'top 25%', scrub: 0.6 } });
-
-    // цены: плитки поднимаются снизу, как столбики
-    gsap.fromTo('#tiles .tile', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', stagger: 0.12, clearProps: 'clipPath', scrollTrigger: { trigger: '#tiles', start: 'top 85%' } });
-
-    // диски до/после: первая папка уходит в тень, когда на неё наезжает вторая (только ПК)
-    gsap.matchMedia().add('(min-width: 861px)', function () {
-    });
-
-    // цвет дисков: колесо выкатывается справа на растущий красный круг
-    var cs = gsap.timeline({ scrollTrigger: { trigger: '#colors', start: 'top 85%', end: 'top 15%', scrub: 0.6 } });
-    cs.fromTo('.c-disc', { scale: 0.25 }, { scale: 1, ease: 'none' }, 0)
-      .fromTo('.c-wheel', { x: 260, rotation: 160 }, { x: 0, rotation: 0, ease: 'none' }, 0);
-
-    // визит: этапы встают по очереди
-    gsap.from('.stage', { yPercent: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '#acc', start: 'top 85%' } });
-
-    // подвал: буквы P R O поднимаются из-под края
-    gsap.fromTo('.mark span', { yPercent: 105 }, { yPercent: 0, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'top 40%', scrub: 0.6 } });
-
-    // шрифты и карта меняют высоты: пересчитать точки срабатывания
-    if (document.fonts) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
+
 })();
 </script>
 </body>

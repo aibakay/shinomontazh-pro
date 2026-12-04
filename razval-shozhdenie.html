@@ -2,11 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>4D-развал-схождение в Симферополе — Шиномонтаж PRO</title>
 <meta name="description" content="4D-развал-схождение в Симферополе на оборудовании NORDBERG. Проверка от 700 ₽. Гарантия на регулировку — 2 недели. Запись онлайн или по телефону +7 (978) 659-90-01.">
 <link rel="canonical" href="https://proshinka.ru/razval-shozhdenie.html">
-<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -23,10 +24,9 @@ header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-
   position:absolute;inset:0 0 0 auto;width:70%;z-index:-1;overflow:hidden;
   container-type:size;pointer-events:none;background:#171719
 }
-.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#131416,transparent 58%)}
 .camera{
   position:absolute;left:50%;top:50%;width:max(100cqw,150.06cqh);aspect-ratio:1400/933;
-  background:url('/assets/alignment.webp') center/cover;
+  background:url('assets/alignment.webp') center/cover;
   transform-origin:67.7% 46.5%;translate:-50% -50%;
 }
 .gauge{
@@ -53,12 +53,11 @@ header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-
 }
 .beam:before{content:"";position:absolute;inset:auto 0 0;height:clamp(18px,5cqh,60px);background:linear-gradient(0deg,#ff394431,transparent);clip-path:polygon(0 100%,60% 0,100% 100%)}
 @media(prefers-reduced-motion:no-preference){
-  .camera{animation:approach 2.8s cubic-bezier(.16,.76,.22,1) both}
-  .beam{animation:sweep 3.2s cubic-bezier(.43,0,.24,1) both}
-  .dial{animation:calibrate 2.9s cubic-bezier(.2,.8,.25,1) both}
-  .target{animation:acquire 2.8s ease-out both}
-  .hero h1{animation:title-rise .85s cubic-bezier(.2,.7,.25,1) both}
-  .services li.entering{animation:arrive .65s cubic-bezier(.2,.75,.22,1) backwards}
+  .camera{animation:approach .75s cubic-bezier(.16,.76,.22,1) both}
+  .beam{animation:sweep 1.25s cubic-bezier(.43,0,.24,1) both}
+  .dial{animation:calibrate 1s cubic-bezier(.2,.8,.25,1) both}
+  .target{animation:acquire 1s ease-out both}
+  .hero h1{animation:title-rise .25s cubic-bezier(.2,.7,.25,1) both}
   .btn:active{transform:translateY(2px)}
 }
 @keyframes approach{from{transform:scale(1.01)}to{transform:scale(1.13)}}
@@ -66,7 +65,6 @@ header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-
 @keyframes calibrate{0%{opacity:0;transform:scale(1.24) rotate(-145deg)}20%{opacity:1}75%{transform:scale(.97) rotate(6deg)}100%{transform:none}}
 @keyframes acquire{0%,30%{opacity:0;transform:scale(2.4)}65%{opacity:1;transform:scale(.85)}84%,100%{transform:none}}
 @keyframes title-rise{from{transform:translateY(.32em);opacity:.45}to{transform:none;opacity:1}}
-@keyframes arrive{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
 .hero .wrap{padding-block:clamp(3rem,6vw,6rem)}
 h1{font-size:clamp(2.4rem,4.7vw,5rem);line-height:1.07;max-width:16em;margin:0;text-wrap:balance}
 .service-lead{max-width:38ch;color:#e1e1e1;font-size:clamp(1rem,1.4vw,1.25rem);margin:.9rem 0}
@@ -97,43 +95,83 @@ h2{font-size:clamp(1.9rem,3.8vw,3.7rem);margin:0 0 1rem}
 .action{color:#b21220;font-weight:600;font-size:.95rem;white-space:nowrap}
 .note{color:#535456;margin:1.3rem 0 0}
 footer{color:#e1e1e1}
-@media(max-width:700px){
-header .wrap{padding-block:.8rem}
-header .phone{font-size:.82rem}
-.hero .wrap{padding-block:0 1.75rem}
-.visual{position:relative;width:100%;height:clamp(180px,30svh,300px)}
-.visual:after{background:linear-gradient(0deg,#131416,transparent 30%)}
-.hero h1{position:relative;margin-top:-.46em;text-shadow:0 4px 24px #10111299}
-h1{font-size:clamp(2rem,8vw,3.25rem)}
-.prices{margin:1rem 0}
-.actions{display:grid;gap:.5rem}
-.btn{padding:.72rem}
-footer .wrap{align-items:flex-start;flex-direction:column}
+/* Общая сетка и навигация публичного сайта */
+.wrap{width:min(calc(100% - 2 * clamp(16px,2.4vw,36px)),1440px)}
+header{background:#0a0a0a}
+header .wrap{min-height:64px;padding-block:6px}
+.brand{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(1rem,1.3vw,1.3rem)}
+.brand:before{content:"";width:27px;height:27px;box-sizing:border-box;border:8px solid #d4202c;border-radius:50%}
+.brand b{color:inherit}
+.phone{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone-short{display:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;width:min(calc(100% - 2 * clamp(16px,2.4vw,36px)),1460px);margin:auto;background:#efeee9;color:#151515}
+.hero .wrap{grid-area:1/1;width:100%;margin:0;padding:clamp(28px,4.4vw,72px);align-self:center}
+.visual{position:relative;grid-area:1/2;width:100%;min-height:340px;z-index:0}
+.hero h1{font-size:clamp(1.9rem,3.8vw,4.3rem);line-height:1.04}
+.hero h1 span{display:block;color:#bc1c27}
+.service-lead{color:#454442;margin:1.15rem 0 1.5rem}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:clamp(8px,2vw,28px);font-size:.92rem;color:#484747}
+.back:hover{text-decoration:underline}
+.btn{border-radius:999px;min-height:48px;padding:.7rem 1.3rem;touch-action:manipulation}
+.call{border:0;background:#dbdad4;color:#161616}
+.call:hover{background:#cccbc5}
+.prices{grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:clamp(20px,3vw,42px);gap:20px;background:#252526;color:#fff}
+.prices li{border:0;padding:0;display:grid;gap:4px;font-size:1rem;color:#cfcecd}
+.prices b{font:600 clamp(1.4rem,2.2vw,2.4rem)/1.15 Unbounded,Arial,sans-serif;letter-spacing:-.05em;color:white}
+.details{background:#efeee9;color:#151515;margin-top:clamp(44px,6vw,92px);padding-block:clamp(40px,6vw,88px)}
+.details p,.bay-layout figcaption{color:#4b4a47}
+.steps{gap:clamp(12px,2vw,32px);margin-block:clamp(32px,5vw,70px)}
+.steps>div{border:0;background:#e2e1db;padding:clamp(16px,2.3vw,34px)}
+.bay-layout img{max-height:32rem;object-fit:contain;background:#deddd8}
+.bay-layout figcaption{text-align:left;font-size:.92rem}
+.services{background:#151516;color:#fff}
+.services li+li{border-color:#3a3a3b}
+.services li a:hover,.services li a:focus-visible{background:#29292a}
+.services .action,.services .note{color:#d8d6d1}
+@media(max-width:760px){
+  header .phone{font-size:.86rem}
+  .hero{width:100%;grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{grid-area:auto;padding:16px clamp(16px,4vw,28px) 25px}
+  .visual{grid-area:2/1;min-height:0;height:clamp(190px,42vw,310px)}
+  .hero h1{font-size:clamp(1.95rem,6.8vw,3rem)}
+  .prices{grid-area:3/1;gap:12px}
+  .prices li{font-size:.86rem}
+  .prices b{font-size:clamp(1rem,3.3vw,1.5rem);white-space:nowrap}
+  footer .wrap{align-items:flex-start;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:440px){
+  header .wrap{gap:8px}.brand{font-size:.875rem;gap:.32em}.brand:before{width:20px;height:20px;border-width:6px}
+  .phone-full{display:none}.phone-short{display:inline}
+  .prices{grid-template-columns:1fr;gap:8px}
+  .prices li{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .prices b{font-size:1.13rem}
 }
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">Шиномонтаж <b>PRO</b></a><a class="phone" href="tel:+79786599001">+7 (978) 659-90-01</a></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">Шиномонтаж <b>PRO</b></a><a class="phone" href="tel:+79786599001" aria-label="Позвонить в мастерскую"><span class="phone-full">+7 (978) 659-90-01</span><span class="phone-short">Позвонить</span></a></div></header>
 <main>
-<section class="hero">
+<section class="hero" aria-labelledby="alignment-title">
 <div class="visual" aria-hidden="true"><div class="camera">
   <div class="gauge"><i class="ticks"></i><i class="dial"></i><i class="target"></i></div>
   <span class="beam"></span>
 </div></div>
 <div class="wrap">
-<h1>4D-развал-схождение<br> в Симферополе</h1>
-<p class="service-lead">Работаем на оборудовании NORDBERG. Гарантия на регулировку — 2 недели.</p>
-<ul class="prices"><li>Проверка — от 700 ₽</li><li>Передняя ось — от 1 500 ₽</li><li>Две оси — от 2 500 ₽</li></ul>
-<div class="actions"><a class="btn" href="/?service=Сход-развал">Записаться онлайн</a><a class="btn call" href="tel:+79786599001">Позвонить +7 (978) 659-90-01</a></div>
-</div></section>
+<a class="back" href="index.html#services">← Все услуги</a>
+<h1 id="alignment-title">4D-развал-<span>схождение</span></h1>
+<p class="service-lead">Симферополь, Трансформаторная, 6. Регулируем углы на стенде NORDBERG. Гарантия — 2 недели.</p>
+<div class="actions"><a class="btn" href="index.html?service=Сход-развал">Записаться онлайн</a><a class="btn call" href="tel:+79786599001">Позвонить</a></div>
+</div>
+<ul class="prices" aria-label="Цены на развал-схождение"><li>Проверка <b>от 700 ₽</b></li><li>Передняя ось <b>от 1 500 ₽</b></li><li>Две оси <b>от 2 500 ₽</b></li></ul>
+</section>
 <section class="details" aria-labelledby="check-heading"><div class="wrap">
 <div class="bay-layout"><div>
 <h2 id="check-heading">Что проверяем на стенде</h2>
 <p class="intro">Развал — это наклон колеса, если смотреть на машину спереди. Схождение показывает, направлены ли передние края колёс друг к другу или врозь, если смотреть сверху. У каждой модели свои допустимые углы. Когда значения выходят за допуск, автомобиль может тянуть в сторону, а протектор — стираться быстрее с одного края.</p>
 </div>
 <figure>
-<img src="/assets/alignment-bay.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Подъёмник и измерительный стенд NORDBERG в мастерской">
+<img src="assets/alignment-bay.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Подъёмник и измерительный стенд NORDBERG в мастерской">
 <figcaption>Наш пост развала-схождения в Симферополе</figcaption>
 </figure></div>
 <div class="steps">
@@ -147,27 +185,13 @@ footer .wrap{align-items:flex-start;flex-direction:column}
 <section class="services"><div class="wrap">
 <h2>Другие услуги</h2>
 <ul>
-<li><a href="/?service=Диагностика%20ходовой%20части"><span>Диагностика ходовой части</span><span class="action">Записаться ›</span></a></li>
-<li><a href="/?service=Ремонт%20ходовой%20части"><span>Ремонт ходовой части</span><span class="action">Записаться ›</span></a></li>
-<li><a href="/?service=Замена%20масла%20в%20АКПП"><span>Замена масла в АКПП</span><span class="action">Записаться ›</span></a></li>
-<li><a href="/?service=Замена%20масла%20в%20двигателе"><span>Замена масла в двигателе</span><span class="action">Записаться ›</span></a></li>
-<li><a href="/?service=Заправка%20кондиционера"><span>Заправка кондиционера</span><span class="action">Записаться ›</span></a></li>
+<li><a href="index.html?service=Диагностика%20ходовой%20части"><span>Диагностика ходовой части</span><span class="action">Записаться ›</span></a></li>
+<li><a href="index.html?service=Ремонт%20ходовой%20части"><span>Ремонт ходовой части</span><span class="action">Записаться ›</span></a></li>
+<li><a href="index.html?service=Замена%20масла%20в%20АКПП"><span>Замена масла в АКПП</span><span class="action">Записаться ›</span></a></li>
+<li><a href="index.html?service=Замена%20масла%20в%20двигателе"><span>Замена масла в двигателе</span><span class="action">Записаться ›</span></a></li>
+<li><a href="index.html?service=Заправка%20кондиционера"><span>Заправка кондиционера</span><span class="action">Записаться ›</span></a></li>
 </ul>
 <p class="note">Стоимость уточняйте в мастерской.</p>
 </div></section></main>
 <footer><div class="wrap"><span>Симферополь, ул. Трансформаторная, 6<br>Ежедневно с 08:00 до 20:00</span><a href="tel:+79786599001">+7 (978) 659-90-01</a></div></footer>
-<script>
-if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const reveal = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting);
-    visible.forEach((entry, index) => {
-      const row = entry.target;
-      row.style.animationDelay = (index * 55) + 'ms';
-      row.classList.add('entering');
-      reveal.unobserve(row);
-    });
-  }, { threshold: .22 });
-  document.querySelectorAll('.services li').forEach(row => reveal.observe(row));
-}
-</script>
 </body></html>
