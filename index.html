@@ -197,6 +197,12 @@ p{margin:0}
 .dot.on{background:#1f9d55}
 .card-foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 clamp(28px,4vw,64px) 28px}
 .wheel-field{position:relative;background:url(photos/shop-1.jpg) center 30%/cover var(--surface);overflow:hidden;min-height:420px}
+.alignment-entry{position:absolute;z-index:2;top:clamp(16px,3vw,40px);left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,2vw,24px);background:#121314f5;color:#fff;text-decoration:none;border:1px solid #ffffff50;border-left:4px solid var(--accent)}
+.alignment-entry strong{display:block;font:700 clamp(1.05rem,2vw,2rem)/1.2 var(--display);letter-spacing:-.03em}
+.alignment-entry small{display:block;margin-top:5px;font:500 var(--step-small)/1.4 var(--text);color:#e4e4e4}
+.entry-arrow{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);font-size:23px}
+.alignment-entry:hover,.alignment-entry:focus-visible{background:#242527;border-color:#fff}
+@media(min-width:981px) and (max-width:1180px){.hdr .wrap{gap:12px}.nav{gap:12px}}
 .wheel-field svg{display:none!important;position:absolute;width:118vh;height:118vh;min-width:640px;min-height:640px;left:14%;top:7%}
 .spin-hint{position:absolute;left:24px;bottom:22px;color:var(--muted);max-width:22ch}
 @media (max-width:900px){
@@ -713,6 +719,7 @@ html.lenis,html.lenis body{height:auto}
     <a href="#top" class="logo" aria-label="Шиномонтаж PRO — наверх"><i></i>Шиномонтаж PRO</a>
     <nav class="nav" id="nav" aria-label="Разделы">
       <a href="#services">Услуги</a>
+      <a href="/razval-shozhdenie.html">4D-развал-схождение</a>
       <a href="#calc">Цены</a>
       <a href="#discs">Диски</a>
       <a href="#faq">Вопросы</a>
@@ -750,8 +757,12 @@ html.lenis,html.lenis body{height:auto}
       <a href="#contacts" class="link">Как доехать</a>
     </div>
   </div>
-  <div class="wheel-field" aria-hidden="true">
-    <svg viewBox="0 0 200 200" id="heroWheel" style="--rim:#c9ccd2">
+  <div class="wheel-field">
+    <a class="alignment-entry" href="/razval-shozhdenie.html">
+      <span><strong>4D-развал-схождение</strong><small>Проверка от 700 ₽ · Цены и запись</small></span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
+    </a>
+    <svg aria-hidden="true" viewBox="0 0 200 200" id="heroWheel" style="--rim:#c9ccd2">
       <g id="spinA"><use href="#rimBack" width="200" height="200"/></g>
       <use href="#caliper" width="200" height="200"/>
       <g id="spinB"><use href="#rimFront" width="200" height="200"/></g>
@@ -777,7 +788,7 @@ html.lenis,html.lenis body{height:auto}
       </div>
       <ul class="points st">
         <li><h3>Шиномонтаж</h3><p>Легковые, кроссоверы и внедорожники, диски до R24. Цена за комплект. <b>От 1 600 ₽</b></p></li>
-        <li id="alignment"><h3><a href="/razval-shozhdenie.html">Развал-схождение</a></h3><p>Проверка от 700 ₽, передняя ось от 1 500 ₽, две оси от 2 500 ₽. <b>От 700 ₽</b></p></li>
+        <li id="alignment"><h3><a href="/razval-shozhdenie.html">4D-развал-схождение</a></h3><p>Проверка от 700 ₽, передняя ось от 1 500 ₽, две оси от 2 500 ₽. <b>От 700 ₽</b></p></li>
         <li><h3>Шины с индексом «C»</h3><p>Усиленные шины фургонов и микроавтобусов. <b>700 ₽ за колесо</b></p></li>
         <li><h3>Балансировка</h3><p>Отдельно, без шиномонтажа, за комплект. Колёса от R13 до R22. <b>От 1 200 ₽</b></p></li>
         <li><h3>Ремонт дисков</h3><p>Правим литые и штампованные диски. <b>От 500 ₽</b></p></li>
@@ -1258,7 +1269,7 @@ html.lenis,html.lenis body{height:auto}
   if (GS) document.querySelectorAll('[data-gs]').forEach(function (n) { n.classList.remove('st', 'rise'); });
   document.querySelectorAll('.st').forEach(function (g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--n', i); }); });
   var navLinks = {};
-  document.querySelectorAll('.nav a').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
+  document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) { navLinks[a.getAttribute('href').slice(1)] = a; });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
