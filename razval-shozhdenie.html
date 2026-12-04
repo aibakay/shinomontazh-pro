@@ -81,6 +81,11 @@ h1{font-size:clamp(2.4rem,4.7vw,5rem);line-height:1.07;max-width:16em;margin:0;t
 .details h3{margin:0 0 .45rem;font-size:1.28rem}
 .details p{line-height:1.6;color:#ddd;margin:0}
 .details .intro{max-width:75ch}
+.bay-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.bay-layout figure{margin:0}
+.bay-layout img{display:block;width:100%;height:auto;max-height:34rem;object-fit:contain}
+.bay-layout figcaption{margin-top:.65rem;color:#ddd;text-align:center}
+@media(max-width:700px){.bay-layout{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1.7rem;margin:1.7rem 0 2rem}
 .steps>div{border-top:1px solid #67676b;padding-top:1rem}
 .services{background:#faf9f7;color:#141517;padding:clamp(2rem,4vw,4rem) 0}
@@ -123,8 +128,14 @@ footer .wrap{align-items:flex-start;flex-direction:column}
 <div class="actions"><a class="btn" href="/?service=Сход-развал">Записаться онлайн</a><a class="btn call" href="tel:+79786599001">Позвонить +7 (978) 659-90-01</a></div>
 </div></section>
 <section class="details" aria-labelledby="check-heading"><div class="wrap">
+<div class="bay-layout"><div>
 <h2 id="check-heading">Что проверяем на стенде</h2>
 <p class="intro">Развал — это наклон колеса, если смотреть на машину спереди. Схождение показывает, направлены ли передние края колёс друг к другу или врозь, если смотреть сверху. У каждой модели свои допустимые углы. Когда значения выходят за допуск, автомобиль может тянуть в сторону, а протектор — стираться быстрее с одного края.</p>
+</div>
+<figure>
+<img src="/assets/alignment-bay.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Подъёмник и измерительный стенд NORDBERG в мастерской">
+<figcaption>Наш пост развала-схождения в Симферополе</figcaption>
+</figure></div>
 <div class="steps">
 <div><h3>Замер</h3><p>Мастер измеряет углы установки колёс на стенде NORDBERG и сравнивает результат с заводскими допусками для вашей модели. По этим значениям видно, нужна ли регулировка.</p></div>
 <div><h3>Регулировка</h3><p>Если есть отклонение, мастер корректирует углы, для которых производитель предусмотрел регулировку. При люфте в подвеске или рулевом управлении сначала нужно устранить его, иначе настройка может сбиться.</p></div>
