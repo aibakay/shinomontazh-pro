@@ -19,10 +19,54 @@ header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-
 .brand{font-size:clamp(1.05rem,2vw,1.65rem)}
 .brand b{color:#ef3441}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#131416}
-.visual{position:absolute;inset:0 0 0 auto;width:65%;z-index:-1;background:url('/assets/alignment.webp') center/cover}
+.visual{
+  position:absolute;inset:0 0 0 auto;width:70%;z-index:-1;overflow:hidden;
+  container-type:size;pointer-events:none;background:#171719
+}
 .visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#131416,transparent 58%)}
-.beam{position:absolute;top:50%;left:0;right:0;height:2px;background:#ff565c;box-shadow:0 0 8px #f32939;animation:align .95s cubic-bezier(.16,1,.3,1) both}
-@keyframes align{from{transform:translateY(-42px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.camera{
+  position:absolute;left:50%;top:50%;width:max(100cqw,150.06cqh);aspect-ratio:1400/933;
+  background:url('/assets/alignment.webp') center/cover;
+  transform-origin:67.7% 46.5%;translate:-50% -50%;
+}
+.gauge{
+  position:absolute;left:67.7%;top:46.5%;width:43%;aspect-ratio:1;
+  translate:-50% -50%;transform:rotate(-5deg) scaleX(.81);
+}
+.dial,.ticks,.target,.beam{position:absolute;pointer-events:none}
+.dial,.ticks{inset:0;border-radius:50%}
+.dial{
+  background:conic-gradient(from 25deg,transparent 0 40deg,#ff7c68 80deg,#ff2c43 106deg,transparent 106deg 222deg,#ff8978 265deg,transparent 265deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 96%,black 97%);mask:radial-gradient(closest-side,transparent 96%,black 97%)
+}
+.ticks{
+  inset:5%;opacity:.65;background:repeating-conic-gradient(#fff 0 .45deg,transparent .6deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 96%,black 97%);mask:radial-gradient(closest-side,transparent 96%,black 97%)
+}
+.target{inset:39%;border-radius:50%;border:1px solid #ffaba1;box-shadow:0 0 15px #fd405344,inset 0 0 15px #fd405333}
+.target:before,.target:after{content:"";position:absolute;top:50%;left:50%;width:146%;height:1px;background:#ffb7a9;translate:-50% -50%}
+.target:after{rotate:90deg;transform-origin:0 0}
+.beam{
+  top:46.5%;left:30%;right:-2%;height:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,#ff3c4d 35%,#fff5ee 53%,#ff3746 75%,transparent);
+  box-shadow:0 -4px 18px #ff263f77
+}
+.beam:before{content:"";position:absolute;inset:auto 0 0;height:clamp(18px,5cqh,60px);background:linear-gradient(0deg,#ff394431,transparent);clip-path:polygon(0 100%,60% 0,100% 100%)}
+@media(prefers-reduced-motion:no-preference){
+  .camera{animation:approach 2.8s cubic-bezier(.16,.76,.22,1) both}
+  .beam{animation:sweep 3.2s cubic-bezier(.43,0,.24,1) both}
+  .dial{animation:calibrate 2.9s cubic-bezier(.2,.8,.25,1) both}
+  .target{animation:acquire 2.8s ease-out both}
+  .hero h1{animation:title-rise .85s cubic-bezier(.2,.7,.25,1) both}
+  .services li.entering{animation:arrive .65s cubic-bezier(.2,.75,.22,1) backwards}
+  .btn:active{transform:translateY(2px)}
+}
+@keyframes approach{from{transform:scale(1.01)}to{transform:scale(1.13)}}
+@keyframes sweep{0%{transform:translateY(-21cqh) rotate(-6deg);opacity:0}18%{opacity:1}55%{transform:translateY(15cqh) rotate(2deg)}76%,87%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes calibrate{0%{opacity:0;transform:scale(1.24) rotate(-145deg)}20%{opacity:1}75%{transform:scale(.97) rotate(6deg)}100%{transform:none}}
+@keyframes acquire{0%,30%{opacity:0;transform:scale(2.4)}65%{opacity:1;transform:scale(.85)}84%,100%{transform:none}}
+@keyframes title-rise{from{transform:translateY(.32em);opacity:.45}to{transform:none;opacity:1}}
+@keyframes arrive{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
 .hero .wrap{padding-block:clamp(3rem,6vw,6rem)}
 h1{font-size:clamp(2.4rem,4.7vw,5rem);line-height:1.07;max-width:16em;margin:0;text-wrap:balance}
 .prices{padding:0;margin:2rem 0;list-style:none;width:fit-content;font-size:clamp(1.1rem,1.9vw,1.65rem)}
@@ -45,8 +89,9 @@ footer{color:#e1e1e1}
 header .wrap{padding-block:.8rem}
 header .phone{font-size:.82rem}
 .hero .wrap{padding-block:0 1.75rem}
-.visual{position:relative;width:100%;height:clamp(130px,24svh,210px);background-position:65% 50%}
-.visual:after{background:linear-gradient(0deg,#131416,transparent 32%)}
+.visual{position:relative;width:100%;height:clamp(180px,30svh,300px)}
+.visual:after{background:linear-gradient(0deg,#131416,transparent 30%)}
+.hero h1{position:relative;margin-top:-.46em;text-shadow:0 4px 24px #10111299}
 h1{font-size:clamp(2rem,8vw,3.25rem)}
 .prices{margin:1rem 0}
 .actions{display:grid;gap:.5rem}
@@ -60,7 +105,10 @@ footer .wrap{align-items:flex-start;flex-direction:column}
 <header><div class="wrap"><a class="brand" href="/">Шиномонтаж <b>PRO</b></a><a class="phone" href="tel:+79786599001">+7 (978) 659-90-01</a></div></header>
 <main>
 <section class="hero">
-<div class="visual" aria-hidden="true"><span class="beam"></span></div>
+<div class="visual" aria-hidden="true"><div class="camera">
+  <div class="gauge"><i class="ticks"></i><i class="dial"></i><i class="target"></i></div>
+  <span class="beam"></span>
+</div></div>
 <div class="wrap">
 <h1>Развал-схождение<br> в Симферополе</h1>
 <ul class="prices"><li>Проверка — от 700 ₽</li><li>Передняя ось — от 1 500 ₽</li><li>Две оси — от 2 500 ₽</li></ul>
@@ -78,4 +126,18 @@ footer .wrap{align-items:flex-start;flex-direction:column}
 <p class="note">Стоимость уточняйте в мастерской.</p>
 </div></section></main>
 <footer><div class="wrap"><span>Симферополь, ул. Трансформаторная, 6<br>Ежедневно с 08:00 до 20:00</span><a href="tel:+79786599001">+7 (978) 659-90-01</a></div></footer>
+<script>
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    visible.forEach((entry, index) => {
+      const row = entry.target;
+      row.style.animationDelay = (index * 55) + 'ms';
+      row.classList.add('entering');
+      reveal.unobserve(row);
+    });
+  }, { threshold: .22 });
+  document.querySelectorAll('.services li').forEach(row => reveal.observe(row));
+}
+</script>
 </body></html>
